@@ -19,8 +19,8 @@ Telefon, web ve masaüstü oturumları AYNI depoyu kullanır; ayrı kopya/taslak
 - Kurucu: Serkan Kuşağı.
 - Google işletme profilinde adres gizli; sitede açık adres yazılmaz.
 
-## Güncel durum (18 Aralık 2026, 21:55)
-- Site yayında: http://linestationtr.com (GitHub Pages, `main` / kök). Alan adı Natro'da; DNS GitHub'a bağlı (apex A: 185.199.108/109/110/111.153, `www` CNAME → `kusagiserkan11-collab.github.io`). Natro DNS ve mail kayıtlarına dokunmayın.
-- HTTPS bekleniyor: GitHub Pages ayarlarında "DNS Check in Progress". Geçince "Enforce HTTPS" işaretlenecek. Bu iş masaüstü/web oturumunda takip ediliyor; telefon oturumu Pages, custom domain ve Natro ayarlarına girmesin.
-- HTTPS hazır olana kadar Instagram bio linki `linestationtr.com` olarak değiştirilmesin.
+## Güncel durum (18 Aralık 2026, 22:15)
+- Site yayında: https://linestationtr.com (GitHub Pages, `main` / kök). Alan adı Natro'da; DNS GitHub'a bağlı (apex A: 185.199.108/109/110/111.153, `www` CNAME → `kusagiserkan11-collab.github.io`). Natro DNS ve mail kayıtlarına dokunmayın.
+- HTTPS aktif: GitHub Pages'te "DNS check successful" ve "Enforce HTTPS" işaretli. Pages ayarlarına, custom domain'e (CNAME) ve Natro'ya dokunmayın; alan adı silinip yeniden eklenirse sertifika baştan üretilir ve site bir süre uyarı verir.
+- Instagram bio linki artık `https://linestationtr.com` olarak değiştirilebilir.
 - Telefon oturumu: yalnızca `git pull` sonrası ve kullanıcı isterse site içeriğini düzenlesin; taslak/placeholder sayfa yüklemesin.
