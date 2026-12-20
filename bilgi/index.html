@@ -102,6 +102,8 @@ p { margin: 0; }
 .chips { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
 .chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14.5px; }
 .chips .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
+.chips .rozet.dolu .dot { background: #e0a030; }
+.chips .rozet.kapali .dot { background: #c8453d; }
 .hero .art { display: flex; justify-content: center; align-items: center; }
 .hero .art img { width: 100%; height: auto; margin-inline: auto; }
 
@@ -446,6 +448,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <a class="btn ghost" href="/kutuphane/">Kütüphanemiz</a>
       </div>
       <ul class="chips" aria-label="Öne çıkanlar">
+        <li class="rozet" id="musait-rozet" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="musait-metin"></span></li>
         <li><span class="dot" aria-hidden="true"></span>7/24 ulaşılabilir</li>
         <li>Ücretsiz teslimat</li>
         <li>Depozito yok</li>
@@ -1036,7 +1039,18 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   $("p-ac").addEventListener("click", function () { katmanAc($("panel")); });
 
   // ---- Müsaitlik durumu: site tarafı ----
-  function siteDurumu(acik, sebep, mesaj, tarih) {
+  function rozetYaz(sebep, musait, tarih) {
+    var r = $("musait-rozet");
+    if (!r) return;
+    if (musait === null || musait === undefined) { r.hidden = true; return; }
+    r.className = "rozet" + (sebep === "kapali" ? " kapali" : sebep === "dolu" ? " dolu" : "");
+    $("musait-metin").textContent = sebep === "kapali" ? "Rezervasyon geçici olarak kapalı"
+      : sebep === "dolu" ? "Tüm cihazlar kirada" + (tarih ? " · tahmini " + trTarih(tarih) : "")
+      : "Şu an müsait";
+    r.hidden = false;
+  }
+  function siteDurumu(acik, sebep, mesaj, tarih, musait) {
+    rozetYaz(sebep, musait, tarih);
     durumAcik = acik;
     var form = $("rez-form");
     $("ust-bildirim").hidden = acik;
@@ -1131,7 +1145,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       return false;
     }).then(function (ok) {
       P.mesgul = false;
-      if (ok) { var h = hesapla(P.veri); siteDurumu(h.acik, h.sebep, P.veri.mesaj, P.veri.musaitTarih); }
+      if (ok) { var h = hesapla(P.veri); siteDurumu(h.acik, h.sebep, P.veri.mesaj, P.veri.musaitTarih, h.musait); }
       panelCiz();
       return ok;
     });
@@ -1150,11 +1164,35 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   });
   ["p-mesaj", "p-tarih"].forEach(function (id) { $(id).addEventListener("input", function () { P.kirli = true; }); });
 
+  // Canlı sitede (claude.ai dışında) müsaitlik, işletme panelinden indirilip yüklenen /durum.json dosyasından okunur.
+  // Dosya yoksa ya da 48 saatten eskiyse yok sayılır: rozet gizlenir, rezervasyon açık kalır.
+  function durumDosyasi() {
+    fetch("/durum.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (x) {
+        var yas = x && typeof x.guncelleme === "string" ? Date.now() - new Date(x.guncelleme).getTime() : NaN;
+        if (!x || !isFinite(yas) || yas > 48 * 36e5 || yas < -36e5) { siteDurumu(true, "", "", "", null); return; }
+        var v = oku(x), h = hesapla(v);
+        if (h.sebep === "dolu") {
+          // Dosya saatlerce eski olabilir: "tüm cihazlar kirada" yalnızca rozet olarak gösterilir, form kapanmaz.
+          // Formu kapatmak için panelde "Rezervasyonu geçici olarak kapat" işaretlenir.
+          siteDurumu(true, "", "", "", null);
+          rozetYaz("dolu", h.musait, v.musaitTarih);
+          return;
+        }
+        siteDurumu(h.acik, h.sebep, v.mesaj, v.musaitTarih, h.musait);
+      })
+      .catch(function () {});
+  }
+
   (async function () {
     var c = window.claude, db = null, u = null;
     try { db = c && c.use ? await c.use("db") : null; } catch (e) { db = null; }
     if (!db) {
       panelBag("Panel bu sürümde çalışmıyor. Müsaitlik yönetimi için siteyi claude.ai'da, hesabınızla giriş yapmış olarak açın.");
+      durumDosyasi();
+      setInterval(durumDosyasi, 180000);
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) durumDosyasi(); });
       return;
     }
     try { u = await c.use("user"); } catch (e) { u = null; }
@@ -1174,7 +1212,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       P.var = snap.exists;
       P.veri = oku(snap.exists ? snap.data() : null);
       var h = hesapla(P.veri);
-      siteDurumu(h.acik, h.sebep, P.veri.mesaj, P.veri.musaitTarih);
+      siteDurumu(h.acik, h.sebep, P.veri.mesaj, P.veri.musaitTarih, h.musait);
       panelCiz();
     }, function () {
       if (P.yetkili) panelBag("Veriye ulaşılamıyor. Site rezervasyona açık görünür.");
