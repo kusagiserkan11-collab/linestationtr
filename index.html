@@ -289,6 +289,30 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .sozlesme .imza { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
 .sozlesme .imza div { flex: 1 1 200px; border-top: 2px solid var(--ink); padding-top: 8px; font-weight: 700; }
 
+/* sayfalar */
+.nav a.link[aria-current="page"] { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+[data-sayfa][hidden] { display: none !important; }
+
+/* kütüphane */
+.kut-filtre { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.kut-filtre button { font: 700 14.5px/1 var(--body); color: var(--ink); background: var(--card); border: 2px solid transparent; border-radius: 999px; min-height: 42px; padding: 0 16px; cursor: pointer; }
+.kut-filtre button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.kut { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.oyun { background: var(--card); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; }
+.oyun img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; background: var(--line); }
+.oyun .ps { aspect-ratio: 1 / 1; background: var(--ink); color: var(--bg); display: grid; place-items: center; text-align: center; padding: 20px; font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.2; }
+.oyun .ps small { display: block; margin-top: 10px; font-family: var(--body); font-size: 14px; font-weight: 500; color: var(--muted-dark); }
+.oyun .bilgi { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.oyun h3 { font-family: var(--body); font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+.oyun .etiket { font-size: 13.5px; color: var(--muted); }
+.oyun .btn { margin-top: auto; }
+.oyun .bilgi .btn { margin-top: 10px; }
+.oyun .btn[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: var(--ink); }
+.kut-alt { position: sticky; bottom: 12px; margin-top: 24px; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 10px 10px 10px 22px; display: flex; align-items: center; justify-content: space-between; gap: 14px; font-weight: 600; font-size: 15px; }
+.kut-alt .btn.primary { background: var(--bg); color: var(--ink); border-color: var(--bg); flex: none; }
+@media (max-width: 920px) { .kut-alt { bottom: 92px; } }
+@media (max-width: 560px) { .kut { grid-template-columns: repeat(2, 1fr); gap: 12px; } .oyun h3 { font-size: 15px; } .kut-alt { border-radius: 22px; flex-direction: column; align-items: stretch; padding: 14px; text-align: center; } }
+
 /* mobile action bar */
 .bar { display: none; }
 
@@ -333,6 +357,23 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   .sum .big { font-size: 38px; }
   .founder { padding: 22px; }
 }
+/* soldan açılan menü (telefon) */
+.menu-ac { display: none; }
+.cekmece-ort { position: fixed; inset: 0; z-index: 60; background: rgba(43,43,43,.5); }
+.cekmece { position: fixed; top: 0; bottom: 0; left: 0; z-index: 61; width: min(310px, 86vw); background: var(--bg); box-shadow: 8px 0 32px rgba(0,0,0,.25); padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 6px; overflow-y: auto; transform: translateX(-100%); transition: transform .22s ease; }
+.cekmece.acik { transform: none; }
+.cekmece[hidden], .cekmece-ort[hidden] { display: none !important; }
+.cekmece .ust { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.cekmece .ust strong { font-family: var(--display); font-size: 24px; font-weight: 600; }
+.cekmece .kapat { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--ink); background: none; color: var(--ink); font: 500 26px/1 var(--body); cursor: pointer; }
+.cekmece a.m { display: flex; align-items: center; min-height: 52px; padding: 0 16px; border-radius: 16px; text-decoration: none; font-weight: 700; font-size: 17px; background: var(--card); }
+.cekmece a.m[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.cekmece .alt { margin-top: auto; padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 920px) {
+  .top .wrap { gap: 10px; justify-content: flex-start; }
+  .menu-ac { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; flex: none; }
+  .nav { display: none; }
+}
 </style>
 </head>
 <body>
@@ -343,6 +384,9 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 
 <header class="top">
   <div class="wrap">
+    <button type="button" class="menu-ac" id="menu-ac" aria-label="Menüyü aç" aria-expanded="false" aria-controls="cekmece">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
     <a class="brand" href="#ust" aria-label="Linestation ana sayfa">
       <span class="dots" aria-hidden="true">
         <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5c5660"/><path d="M20 10.5 L29.2 26.5 H10.8 Z" fill="none" stroke="#a0ce8c" stroke-width="2.6" stroke-linejoin="round"/></svg>
@@ -353,6 +397,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <nav class="nav" aria-label="Sayfa bölümleri">
       <a class="link" href="#hakkimizda">Hakkımızda</a>
       <a class="link" href="#fiyatlar">Fiyatlar</a>
+      <a class="link" href="#kutuphane">Kütüphane</a>
       <a class="link" href="#rezervasyon">Rezervasyon</a>
       <a class="link" href="#belgeler">Belgeler</a>
       <a class="link" href="#sss">SSS</a>
@@ -369,9 +414,26 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </header>
 
+<div class="cekmece-ort" id="cekmece-ort" hidden></div>
+<aside class="cekmece" id="cekmece" aria-label="Menü" hidden>
+  <div class="ust"><strong>LineStation</strong><button type="button" class="kapat" id="menu-kapat" aria-label="Menüyü kapat">&times;</button></div>
+  <a class="m" href="#ust">Ana sayfa</a>
+  <a class="m" href="#fiyatlar">Fiyatlar</a>
+  <a class="m" href="#kutuphane">Kütüphane</a>
+  <a class="m" href="#rezervasyon">Rezervasyon</a>
+  <a class="m" href="#belgeler">Belgeler ve sözleşme</a>
+  <a class="m" href="#hakkimizda">Hakkımızda</a>
+  <a class="m" href="#sss">Sık sorulan sorular</a>
+  <a class="m" href="#iletisim">İletişim</a>
+  <div class="alt">
+    <a class="btn primary block" href="https://wa.me/905303210159?text=Merhaba%2C%20PS5%20kiralamak%20istiyorum." rel="noopener">WhatsApp'tan yaz</a>
+    <a class="btn ghost block" href="https://www.instagram.com/linestationtr/" rel="noopener">Instagram</a>
+  </div>
+</aside>
+
 <main id="ust">
 
-<section class="hero" aria-labelledby="h-hero">
+<section class="hero" data-sayfa="ana" aria-labelledby="h-hero">
   <div class="wrap">
     <div class="copy">
       <h1 id="h-hero">İstanbul'da PS5 kiralama. 2 saatte kapınızda.</h1>
@@ -380,6 +442,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <a class="btn primary" href="#rezervasyon">Rezervasyon yap</a>
         <a class="btn ghost" href="#fiyatlar">Fiyatları gör</a>
         <a class="btn ghost" href="#belgeler">Gerekli belgeler ve sözleşme</a>
+        <a class="btn ghost" href="#kutuphane">Kütüphanemiz</a>
       </div>
       <ul class="chips" aria-label="Öne çıkanlar">
         <li><span class="dot" aria-hidden="true"></span>7/24 ulaşılabilir</li>
@@ -393,7 +456,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<div class="facts">
+<div class="facts" data-sayfa="ana">
   <div class="wrap">
     <ul aria-label="Kısaca Linestation">
       <li><b>2 saat</b><span>İstanbul genelinde teslimat süresi</span></li>
@@ -404,7 +467,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </div>
 
-<section id="hakkimizda" class="dark" style="margin-top:56px" aria-labelledby="h-hakkimizda">
+<section id="hakkimizda" class="dark" data-sayfa="ana" style="margin-top:56px" aria-labelledby="h-hakkimizda">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-hakkimizda">Hakkımızda</h2></div>
     <div class="about">
@@ -433,11 +496,12 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="fiyatlar" aria-labelledby="h-fiyat">
+<section id="fiyatlar" data-sayfa="fiyatlar" aria-labelledby="h-fiyat">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-fiyat">Kiralama fiyatları</h2>
       <p>Tüm fiyatlar KDV dahil paket fiyatıdır: PS5 konsol, 2 kol, seçtiğiniz oyunlar ve İstanbul geneli teslimat dahildir. Süre uzadıkça günlük maliyet düşer.</p>
+      
     </div>
     <ul class="prices">
       <li class="price"><span class="d">1 Gün</span><span class="p">2.000₺</span><span class="g">günlüğü 2.000₺</span><button class="btn ghost small" type="button" data-paket="1 Gün">Bu paketi seç</button></li>
@@ -452,7 +516,22 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="rezervasyon" class="resv" aria-labelledby="h-rez">
+<section id="kutuphane" data-sayfa="kutuphane" aria-labelledby="h-kut">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-kut">Kütüphanemiz</h2>
+      <p>Paketlere dahil oyunlarımız. İstediğiniz oyunları seçin, rezervasyon formuna eklensin. Kütüphane sürekli güncelleniyor.</p>
+    </div>
+    <div class="kut-filtre" id="kut-filtre" role="group" aria-label="Kategoriye göre filtrele"></div>
+    <ul class="kut" id="kut-liste" aria-live="polite"></ul>
+    <div class="kut-alt" id="kut-alt" hidden>
+      <span id="kut-secili"></span>
+      <a class="btn primary small" href="#rezervasyon">Rezervasyona geç</a>
+    </div>
+  </div>
+</section>
+
+<section id="rezervasyon" class="resv" data-sayfa="rezervasyon" aria-labelledby="h-rez">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-rez">Rezervasyon</h2>
@@ -553,7 +632,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="nasil" aria-labelledby="h-nasil">
+<section id="nasil" data-sayfa="ana" aria-labelledby="h-nasil">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-nasil">Nasıl çalışır?</h2></div>
     <ol class="steps">
@@ -565,7 +644,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="paket" style="padding-top:0" aria-labelledby="h-paket">
+<section id="paket" data-sayfa="ana" style="padding-top:0" aria-labelledby="h-paket">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-paket">Pakete neler dahil?</h2>
@@ -581,7 +660,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="belgeler" aria-labelledby="h-belge">
+<section id="belgeler" data-sayfa="belgeler" aria-labelledby="h-belge">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-belge">Gerekli belgeler ve sözleşme</h2>
@@ -610,7 +689,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="bolge" class="dark" aria-labelledby="h-bolge">
+<section id="bolge" class="dark" data-sayfa="bilgi" aria-labelledby="h-bolge">
   <div class="wrap">
     <div class="sec-head">
       <h2 id="h-bolge">Hizmet bölgesi: tüm İstanbul</h2>
@@ -629,7 +708,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="sss" aria-labelledby="h-sss">
+<section id="sss" data-sayfa="bilgi" aria-labelledby="h-sss">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-sss">Sık sorulan sorular</h2></div>
     <div class="faq">
@@ -650,7 +729,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </section>
 
-<section id="iletisim" class="dark" aria-labelledby="h-iletisim">
+<section id="iletisim" class="dark" data-sayfa="bilgi" aria-labelledby="h-iletisim">
   <div class="wrap">
     <div class="contact">
       <div>
@@ -924,9 +1003,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         if (paket.options[i].value.indexOf(hedef + "|") === 0) { paket.selectedIndex = i; break; }
       }
       paket.dispatchEvent(new Event("change", { bubbles: true }));
-      var f = $("rezervasyon");
-      if (f && f.scrollIntoView) f.scrollIntoView({ behavior: "smooth", block: "start" });
-      try { paket.focus({ preventScroll: true }); } catch (e) {}
+      location.hash = "#rezervasyon";
     });
   });
 
@@ -1104,6 +1181,143 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   })();
 
   guncelle();
+
+  // ---- Kütüphane ----
+  // Yeni oyun eklemek için bu listeye bir satır ekleyin: [ad, kapak dosyası, kategori]. Kapaksız kart için dosya boş bırakılır.
+  var OYUNLAR = [
+    // Sıralama: en çok tercih edilenler en üstte.
+    ["Grand Theft Auto VI", "gta-vi", "Aksiyon"],
+    ["EA Sports FC 27", "fc-27", "Spor"],
+    ["Grand Theft Auto V", "gta-v", "Aksiyon"],
+    ["Marvel's Spider-Man 2", "spider-man-2", "Macera"],
+    ["Ghost of Tsushima", "ghost-of-tsushima", "Macera"],
+    ["Forza Horizon 5", "forza-horizon-5", "Yarış"],
+    ["Mortal Kombat 1", "mortal-kombat-1", "Dövüş"],
+    ["EA Sports UFC 6", "ufc-6", "Dövüş"],
+    ["EA Sports UFC 5", "ufc-5", "Dövüş"],
+    ["Resident Evil 4", "resident-evil-4", "Korku"],
+    ["Far Cry 6", "far-cry-6", "Aksiyon"],
+    ["Need for Speed Unbound", "need-for-speed-unbound", "Yarış"],
+    ["Death Stranding", "death-stranding", "Macera"],
+    ["Bloodborne", "bloodborne", "Korku"],
+    ["Deathloop", "deathloop", "Aksiyon"],
+    ["Shadow of the Tomb Raider", "shadow-of-the-tomb-raider", "Macera"],
+    ["Rise of the Tomb Raider", "rise-of-the-tomb-raider", "Macera"],
+    ["Tomb Raider: Definitive Edition", "tomb-raider-definitive", "Macera"],
+    ["Trepang2", "trepang2", "Aksiyon"],
+    ["A Way Out", "a-way-out", "İki kişilik"],
+    ["Çanakkale (Gallipoli)", "canakkale-gallipoli", "Savaş"]
+  ];
+  var kategori = "Tümü", secili = [];
+  function kutCiz() {
+    var kats = ["Tümü"];
+    OYUNLAR.forEach(function (o) { if (kats.indexOf(o[2]) < 0) kats.push(o[2]); });
+    var f = $("kut-filtre");
+    f.innerHTML = "";
+    kats.forEach(function (k) {
+      var b = document.createElement("button");
+      b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", k === kategori ? "true" : "false");
+      b.addEventListener("click", function () { kategori = k; kutCiz(); });
+      f.appendChild(b);
+    });
+    var ul = $("kut-liste");
+    ul.innerHTML = "";
+    if (kategori === "Tümü") {
+      var ps = document.createElement("li"); ps.className = "oyun";
+      ps.innerHTML = '<div class="ps"><div>PS Plus Extra<small>Katalogdaki oyunlara erişim</small></div></div><div class="bilgi"><h3>PS Plus Extra oyunları</h3><span class="etiket">Ek hizmet</span><a class="btn ghost small" href="https://wa.me/' + NUM + '?text=' + encodeURIComponent("Merhaba, PS Plus Extra oyunlarına erişim hakkında bilgi almak istiyorum.") + '" rel="noopener">Bilgi al</a></div>';
+      ul.appendChild(ps);
+    }
+    OYUNLAR.forEach(function (o) {
+      if (kategori !== "Tümü" && o[2] !== kategori) return;
+      var li = document.createElement("li"); li.className = "oyun";
+      var img = document.createElement("img");
+      img.src = "oyun/" + o[1] + ".jpg"; img.alt = o[0] + " kapak görseli"; img.width = 480; img.height = 480; img.loading = "lazy";
+      var bilgi = document.createElement("div"); bilgi.className = "bilgi";
+      var h = document.createElement("h3"); h.textContent = o[0];
+      var e = document.createElement("span"); e.className = "etiket"; e.textContent = o[2];
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn ghost small";
+      var var_ = secili.indexOf(o[0]) >= 0;
+      b.setAttribute("aria-pressed", var_ ? "true" : "false");
+      b.textContent = var_ ? "Seçildi ✓" : "Bu oyunu iste";
+      b.addEventListener("click", function () {
+        var i = secili.indexOf(o[0]);
+        if (i >= 0) secili.splice(i, 1); else secili.push(o[0]);
+        oyun.value = secili.join(", ");
+        guncelle(); kutCiz();
+      });
+      bilgi.appendChild(h); bilgi.appendChild(e); bilgi.appendChild(b);
+      li.appendChild(img); li.appendChild(bilgi); ul.appendChild(li);
+    });
+    $("kut-alt").hidden = secili.length === 0;
+    $("kut-secili").textContent = secili.length + " oyun seçildi";
+  }
+  oyun.addEventListener("input", function () { secili = []; $("kut-alt").hidden = true; });
+  kutCiz();
+
+  // ---- Sayfalar: her bölüm ayrı sayfa olarak açılır ----
+  var SAYFALAR = document.querySelectorAll("[data-sayfa]");
+  var ADLAR = { ana: 1, fiyatlar: 1, kutuphane: 1, rezervasyon: 1, belgeler: 1, bilgi: 1 };
+  var hedefSayfa = "";
+  function sayfaGoster() {
+    var h = decodeURIComponent((location.hash || "").replace(/^#\/?/, ""));
+    var s = "ana", hedef = null;
+    var el = h ? document.getElementById(h) : null;
+    if (el) {
+      var k = el.closest("[data-sayfa]");
+      if (k) { s = k.getAttribute("data-sayfa").split(" ")[0]; hedef = el; }
+    } else if (ADLAR[h]) { s = h; }
+    if (s !== hedefSayfa) {
+      hedefSayfa = s;
+      for (var i = 0; i < SAYFALAR.length; i++) SAYFALAR[i].hidden = SAYFALAR[i].getAttribute("data-sayfa").split(" ").indexOf(s) < 0;
+      document.querySelectorAll(".nav a.link").forEach(function (a) {
+        var t = (a.getAttribute("href") || "").slice(1), te = document.getElementById(t), tk = te && te.closest("[data-sayfa]");
+        if (tk && tk.getAttribute("data-sayfa") === s) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+      });
+      var ust = document.documentElement.style; ust.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      ust.scrollBehavior = "";
+    }
+    if (hedef && /^(hakkimizda|nasil|paket|bolge|sss|iletisim)$/.test(h)) {
+      var u2 = document.documentElement.style; u2.scrollBehavior = "auto";
+      hedef.scrollIntoView();
+      u2.scrollBehavior = "";
+    }
+  }
+  window.addEventListener("hashchange", sayfaGoster);
+  sayfaGoster();
+
+  // ---- Soldan açılan menü ----
+  var cek = $("cekmece"), ort = $("cekmece-ort"), mac = $("menu-ac");
+  function menuAc() {
+    cek.hidden = false; ort.hidden = false;
+    document.body.style.overflow = "hidden";
+    mac.setAttribute("aria-expanded", "true");
+    void cek.offsetWidth;
+    cek.classList.add("acik");
+    var k = cek.querySelector("a.m"); if (k) k.focus();
+  }
+  function menuKapat() {
+    if (cek.hidden) return;
+    cek.classList.remove("acik");
+    mac.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    setTimeout(function () { cek.hidden = true; ort.hidden = true; }, 220);
+    try { mac.focus(); } catch (e) {}
+  }
+  mac.addEventListener("click", menuAc);
+  $("menu-kapat").addEventListener("click", menuKapat);
+  ort.addEventListener("click", menuKapat);
+  cek.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { menuKapat(); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") menuKapat(); });
+  window.addEventListener("hashchange", function () {
+    var s = hedefSayfa;
+    cek.querySelectorAll("a.m").forEach(function (a) {
+      var t = (a.getAttribute("href") || "").slice(1), te = document.getElementById(t), tk = te && te.closest("[data-sayfa]");
+      var ana = t === "ust" && s === "ana";
+      if (ana || (tk && tk.getAttribute("data-sayfa") === s && t !== "hakkimizda") || (t === "hakkimizda" && false)) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+  });
+  window.dispatchEvent(new Event("hashchange"));
 })();
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
