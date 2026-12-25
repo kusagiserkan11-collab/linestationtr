@@ -99,11 +99,6 @@ p { margin: 0; }
 .hero h1 { font-size: clamp(38px, 5.6vw, 66px); }
 .hero .lead { margin-top: 22px; font-size: 19px; color: var(--muted); max-width: 34em; }
 .hero .cta { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
-.chips { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
-.chips li { display: inline-flex; align-items: center; gap: 8px; background: var(--card); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14.5px; }
-.chips .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); }
-.chips .rozet.dolu .dot { background: #e0a030; }
-.chips .rozet.kapali .dot { background: #c8453d; }
 .hero .art { display: flex; justify-content: center; align-items: center; }
 .hero .art img { width: 100%; height: auto; margin-inline: auto; }
 
@@ -377,6 +372,85 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   .menu-ac { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--ink); background: none; color: var(--ink); cursor: pointer; flex: none; }
   .nav { display: none; }
 }
+
+/* ---- görünüm: ilk ekran, oyun şeridi, kartlar, form ---- */
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #5fa544; flex: none; }
+.rozet { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; padding: 7px 16px 7px 13px; border-radius: 999px; background: #e3f0dc; color: #274a18; font-weight: 700; font-size: 14.5px; }
+.rozet .dot { box-shadow: 0 0 0 4px rgba(95,165,68,.22); }
+.rozet.dolu { background: #f8ecd2; color: #5c4108; } .rozet.dolu .dot { background: #d18f1b; box-shadow: 0 0 0 4px rgba(209,143,27,.2); }
+.rozet.kapali { background: #f8dfdd; color: #6d1f1a; } .rozet.kapali .dot { background: #c8453d; box-shadow: 0 0 0 4px rgba(200,69,61,.18); }
+.hero { padding: 64px 0 40px; }
+.hero h1 { letter-spacing: -.015em; line-height: 1.06; }
+.basfiyat { margin-top: 26px; display: flex; border-block: 1px solid var(--line); max-width: 32em; }
+.basfiyat span { flex: 1; padding: 14px 0; font-size: 14.5px; color: var(--muted); }
+.basfiyat span + span { border-left: 1px solid var(--line); padding-left: 18px; }
+.basfiyat b { display: block; font-family: var(--display); font-size: 27px; line-height: 1.15; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+.altlink { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; font-weight: 600; }
+.altlink a { text-underline-offset: 5px; text-decoration-color: #b9b9b0; padding: 4px 0; }
+.altlink a:hover { text-decoration-color: var(--ink); }
+.btn { transition: background .15s, color .15s, border-color .15s, transform .15s, box-shadow .15s; }
+.btn.primary:hover, .btn.onDark:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -8px rgba(0,0,0,.45); }
+.btn:active { transform: scale(.98); box-shadow: none; }
+.price .p, .facts b, .sum .big { font-variant-numeric: lining-nums tabular-nums; }
+
+.facts ul { gap: 0; background: var(--card); border-radius: 24px; padding: 8px 0; }
+.facts li { background: none; border-radius: 0; padding: 18px 26px; }
+.facts li + li { border-left: 1px solid var(--line); }
+
+.serit { padding: 64px 0 72px; }
+.serit-ust { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.serit-ust h2 { font-size: clamp(28px, 4vw, 44px); }
+.serit-ust .btn { flex: none; }
+.kapaklar { list-style: none; margin: 0; padding: 6px max(16px, calc((100% - 1120px) / 2)) 18px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(16px, calc((100% - 1120px) / 2)); scrollbar-width: thin; scrollbar-color: #c9c9c0 transparent; }
+.kapaklar li { flex: 0 0 clamp(150px, 19vw, 216px); scroll-snap-align: start; font-weight: 700; font-size: 15px; line-height: 1.3; }
+.kapaklar img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 20px; margin-bottom: 12px; box-shadow: 0 14px 26px -16px rgba(0,0,0,.55); transition: transform .2s; }
+.kapaklar li:hover img { transform: translateY(-4px); }
+
+.dark { position: relative; overflow: hidden; }
+.dark > .wrap { position: relative; }
+.dark::before { content: ""; position: absolute; right: -90px; top: -90px; width: 340px; height: 340px; border-radius: 50%; border: 34px solid var(--ink2); }
+.about .txt p:first-child { color: var(--bg); font-size: 20px; line-height: 1.55; }
+
+.price { border: 1px solid transparent; transition: transform .18s, box-shadow .18s, border-color .18s; }
+.price:hover { transform: translateY(-3px); border-color: var(--line); box-shadow: 0 16px 30px -20px rgba(0,0,0,.45); }
+.price .btn { margin-top: auto; } .price .g { margin-bottom: 16px; }
+.oyun { transition: transform .18s, box-shadow .18s; }
+.oyun:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -20px rgba(0,0,0,.5); }
+.form { box-shadow: 0 20px 44px -34px rgba(0,0,0,.45); }
+.field select, .field input, .field textarea { border-color: #e2e2da; background: #fff; }
+.musait-sonuc { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 16px; border-radius: 14px; background: #e3f0dc; color: #274a18; font-weight: 700; font-size: 15px; }
+.musait-sonuc.dolu { background: #f8ecd2; color: #5c4108; } .musait-sonuc.dolu .dot { background: #d18f1b; }
+.musait-sonuc .btn { margin-left: auto; }
+.tuzak { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.talep-durum { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--green); color: #16290d; font-size: 14.5px; font-weight: 700; line-height: 1.45; }
+.sum .hint .yonet { color: var(--bg); padding: 4px 0; }
+.sozlesme h4 { overflow-wrap: anywhere; }
+
+@media (max-width: 920px) {
+  .hero { padding: 22px 0 20px; }
+  .hero .wrap { gap: 18px; }
+  .hero .art { max-width: 176px; margin-inline: -18px auto; }
+  .hero .art img { margin: 0; }
+  .facts li:nth-child(3) { border-left: 0; }
+  .facts li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .serit { padding: 44px 0 48px; }
+}
+@media (max-width: 560px) {
+  .rozet { margin-bottom: 14px; font-size: 14px; }
+  .hero h1 { font-size: clamp(31px, 9vw, 38px); }
+  .hero .lead { margin-top: 14px; font-size: 16px; line-height: 1.55; }
+  .basfiyat { margin-top: 18px; } .basfiyat span { padding: 11px 0; font-size: 13.5px; } .basfiyat span + span { padding-left: 12px; } .basfiyat b { font-size: 22px; }
+  .hero .cta { margin-top: 18px; flex-wrap: nowrap; gap: 10px; } .hero .cta .btn { flex: 1; padding: 0 10px; font-size: 15px; white-space: nowrap; }
+  .altlink { margin-top: 14px; }
+  .facts li { padding: 14px 18px; }
+  .prices { grid-template-columns: 1fr; gap: 10px; }
+  .price { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0 14px; padding: 14px 14px 14px 18px; border-radius: 18px; }
+  .price .d { font-size: 17px; color: var(--ink); align-self: end; } .price.best .d { color: var(--bg); }
+  .price .g { grid-column: 1; grid-row: 2; margin: 0; align-self: start; line-height: 1.35; }
+  .price .p { grid-column: 2; grid-row: 1 / 3; font-size: 23px; }
+  .price .btn { grid-column: 3; grid-row: 1 / 3; margin: 0; min-height: 44px; font-size: 0; gap: 0; padding: 0 16px; } .price .btn::after { content: "Seç"; font-size: 14.5px; }
+  .musait-sonuc .btn { margin-left: 0; width: 100%; min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -439,20 +513,15 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 <section class="hero" data-sayfa="ana" hidden aria-labelledby="h-hero">
   <div class="wrap">
     <div class="copy">
-      <h1 id="h-hero">İstanbul'da PS5 kiralama. 2 saatte kapınızda.</h1>
+      <p class="rozet" id="musait-rozet" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="musait-metin"></span></p>
+      <h1 id="h-hero">İstanbul'da PS5 kiralama. 2&nbsp;saatte kapınızda.</h1>
       <p class="lead">Konsol, 2 DualSense kol ve seçtiğiniz oyunlar kapınıza gelir. İstanbul'un her ilçesinde teslimat ücretsiz, depozito yok.</p>
+      <p class="basfiyat"><span><b>2.000₺</b> 1 gün</span><span><b>6.500₺</b> 7 gün</span><span><b>15.000₺</b> 30 gün</span></p>
       <div class="cta">
         <a class="btn primary" href="/rezervasyon/">Rezervasyon yap</a>
         <a class="btn ghost" href="/fiyatlar/">Fiyatları gör</a>
-        <a class="btn ghost" href="/belgeler/">Gerekli belgeler ve sözleşme</a>
-        <a class="btn ghost" href="/kutuphane/">Kütüphanemiz</a>
       </div>
-      <ul class="chips" aria-label="Öne çıkanlar">
-        <li class="rozet" id="musait-rozet" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="musait-metin"></span></li>
-        <li><span class="dot" aria-hidden="true"></span>7/24 ulaşılabilir</li>
-        <li>Ücretsiz teslimat</li>
-        <li>Depozito yok</li>
-      </ul>
+      <p class="altlink"><a href="/belgeler/">Gerekli belgeler ve sözleşme</a><a href="/kutuphane/">Oyun kütüphanesi</a></p>
     </div>
     <div class="art">
       <img src="/logo.png" width="1200" height="727" alt="LineStation logosu: büyük L ve S harfleri, ortada PlayStation üçgen ve daire işaretli bant">
@@ -471,7 +540,24 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   </div>
 </div>
 
-<section id="hakkimizda" class="dark" data-sayfa="ana" hidden style="margin-top:56px" aria-labelledby="h-hakkimizda">
+<section class="serit" data-sayfa="ana" hidden aria-labelledby="h-serit">
+  <div class="wrap serit-ust">
+    <h2 id="h-serit">Bu akşam ne oynuyoruz?</h2>
+    <a class="btn ghost small" href="/kutuphane/">Tüm oyunlar</a>
+  </div>
+  <ul class="kapaklar" tabindex="0" aria-label="Kütüphanemizden oyunlar">
+    <li><img src="/oyun/gta-vi.jpg" width="480" height="480" loading="lazy" alt=""><span>Grand Theft Auto VI</span></li>
+    <li><img src="/oyun/fc-27.jpg" width="480" height="480" loading="lazy" alt=""><span>EA Sports FC 27</span></li>
+    <li><img src="/oyun/spider-man-2.jpg" width="480" height="480" loading="lazy" alt=""><span>Marvel's Spider-Man 2</span></li>
+    <li><img src="/oyun/ghost-of-tsushima.jpg" width="480" height="480" loading="lazy" alt=""><span>Ghost of Tsushima</span></li>
+    <li><img src="/oyun/forza-horizon-5.jpg" width="480" height="480" loading="lazy" alt=""><span>Forza Horizon 5</span></li>
+    <li><img src="/oyun/mortal-kombat-1.jpg" width="480" height="480" loading="lazy" alt=""><span>Mortal Kombat 1</span></li>
+    <li><img src="/oyun/ufc-6.jpg" width="480" height="480" loading="lazy" alt=""><span>EA Sports UFC 6</span></li>
+    <li><img src="/oyun/a-way-out.jpg" width="480" height="480" loading="lazy" alt=""><span>A Way Out</span></li>
+  </ul>
+</section>
+
+<section id="hakkimizda" class="dark" data-sayfa="ana" hidden aria-labelledby="h-hakkimizda">
   <div class="wrap">
     <div class="sec-head"><h2 id="h-hakkimizda">Hakkımızda</h2></div>
     <div class="about">
@@ -550,14 +636,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <a class="btn onDark" id="kapali-wa" href="https://wa.me/905303210159" rel="noopener">Müsait olunca haber verin</a>
     </div>
     <div class="grid">
-      <form class="form" id="rez-form" autocomplete="off" novalidate>
+      <form class="form" id="rez-form" novalidate>
         <div class="field">
           <label for="r-ad">Ad soyad</label>
-          <input type="text" id="r-ad" placeholder="Adınız ve soyadınız">
+          <input type="text" id="r-ad" autocomplete="name" maxlength="80" placeholder="Adınız ve soyadınız">
         </div>
         <div class="field">
           <label for="r-tel">Telefon</label>
-          <input type="tel" id="r-tel" inputmode="tel" placeholder="05xx xxx xx xx">
+          <input type="tel" id="r-tel" autocomplete="tel" maxlength="20" inputmode="tel" placeholder="05xx xxx xx xx">
         </div>
         <div class="field full">
           <label for="r-paket">Kiralama süresi</label>
@@ -580,6 +666,8 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
           <label for="r-saat">Teslimat saati <small>(isteğe bağlı)</small></label>
           <input type="time" id="r-saat">
         </div>
+        <div class="musait-sonuc" id="musait-sonuc" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="musait-yazi"></span><button type="button" class="btn small" id="musait-sec" hidden>Bu tarihi seç</button></div>
+        <div class="tuzak" aria-hidden="true"><label for="r-web">Boş bırakın</label><input type="text" id="r-web" tabindex="-1" autocomplete="off"></div>
         <div class="field">
           <label for="r-ilce">İlçe</label>
           <select id="r-ilce">
@@ -598,15 +686,15 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         </div>
         <div class="field">
           <label for="r-adres">Mahalle ve sokak</label>
-          <input type="text" id="r-adres" placeholder="Teslimat adresi">
+          <input type="text" id="r-adres" maxlength="200" placeholder="Teslimat adresi">
         </div>
         <div class="field full">
           <label for="r-oyun">İstediğiniz oyunlar</label>
-          <input type="text" id="r-oyun" placeholder="Örnek: futbol, yarış, iki kişilik oyunlar">
+          <input type="text" id="r-oyun" maxlength="200" placeholder="Örnek: futbol, yarış, iki kişilik oyunlar">
         </div>
         <div class="field full">
           <label for="r-not">Notunuz <small>(isteğe bağlı)</small></label>
-          <textarea id="r-not" placeholder="Eklemek istediğiniz bir şey varsa yazın"></textarea>
+          <textarea id="r-not" maxlength="300" placeholder="Eklemek istediğiniz bir şey varsa yazın"></textarea>
         </div>
       </form>
 
@@ -621,11 +709,12 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
             <li><i aria-hidden="true"></i>Depozito yok</li>
             <li><i aria-hidden="true"></i>KDV dahil</li>
           </ul>
-          <a class="btn onDark block" id="wa-rez" href="https://wa.me/905303210159" rel="noopener">
+          <a class="btn onDark block" id="wa-rez" href="https://wa.me/905303210159" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 18.8L4 20z"/></svg>
             Talebi WhatsApp'ta gönder
           </a>
-          <p class="hint" id="ozet-ipucu">Talep bu sayfada kaydedilmez, mesaj olarak bize WhatsApp'tan ulaşır.</p>
+          <p class="talep-durum" id="talep-durum" role="status" hidden></p>
+          <p class="hint" id="ozet-ipucu">Düğmeye basınca WhatsApp hazır mesajla açılır. Ad ve telefon yazdıysanız talebiniz bize de kaydedilir. <button type="button" class="yonet" id="kvkk-ac">Kişisel verileriniz</button></p>
         </div>
         <div class="alt">
           <strong>Formu doldurmak istemezseniz</strong>
@@ -762,7 +851,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   <div class="wrap">
     <div class="col"><strong>LineStation</strong><span>İstanbul PS5 kiralama · Eve teslim</span><span>Kurucu: Serkan Kuşağı</span></div>
     <div class="col"><span>Telefon ve WhatsApp: <span class="tabular">0530 321 01 59</span></span><span>Her gün, 7/24</span></div>
-    <div class="col"><a href="https://www.instagram.com/linestationtr/" rel="noopener">Instagram: @linestationtr</a><span>Hizmet bölgesi: tüm İstanbul</span><span><button type="button" class="yonet" id="p-ac" hidden>Yönetim</button></span></div>
+    <div class="col"><a href="https://www.instagram.com/linestationtr/" rel="noopener">Instagram: @linestationtr</a><span>Hizmet bölgesi: tüm İstanbul</span><span><button type="button" class="yonet" id="kvkk-ac2">Kişisel verilerin korunması</button></span><span><button type="button" class="yonet" id="p-ac" hidden>Yönetim</button></span></div>
     <p class="legal">PlayStation, PS5 ve DualSense, Sony Interactive Entertainment'ın tescilli markalarıdır. Linestation, Sony ile bağlantılı değildir.</p>
   </div>
 </footer>
@@ -876,6 +965,27 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p><b>16.1</b> - İşbu sözleşme taraflarca imzalandığı tarihte yürürlüğe girer ve daha erken feshedilmedikçe Sözleşmede belirtilen şekilde sona erer.</p>
       <p>İşbu sözleşme, taraflarca tüm hususlarda mutabık kalınarak 2 (iki) nüsha olmak üzere ________ tarihinde birlikte imza altına alınmıştır.</p>
       <div class="imza"><div>KİRALAYAN</div><div>KİRACI</div></div>
+    </article>
+    <div><button type="button" class="btn ghost" data-kapat>Siteye dön</button></div>
+  </div>
+</div>
+
+<div class="panel" id="kvkk-okuyucu" role="dialog" aria-modal="true" aria-labelledby="kvkk-baslik" hidden>
+  <div class="panel-in">
+    <div class="panel-top">
+      <h2 id="kvkk-baslik">Kişisel verilerin korunması</h2>
+      <button type="button" class="btn ghost small" data-kapat>Kapat</button>
+    </div>
+    <article class="sozlesme">
+      <p class="ilk">6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, rezervasyon formu için aydınlatma metni.</p>
+      <h4>Veri sorumlusu</h4>
+      <p>LineStation, Serkan Kuşağı. Telefon ve WhatsApp: 0530 321 01 59. E-posta: serkan@linestationtr.com</p>
+      <h4>Hangi bilgileri, neden alıyoruz?</h4>
+      <p>Formda yazdığınız ad soyad, telefon, teslimat adresi, tarih, oyun tercihi ve notu; talebinize dönmek, müsaitliği kontrol etmek ve kiralamayı hazırlamak için kullanırız. Hukuki sebep, sözleşmenin kurulması için gerekli olmasıdır (KVKK madde 5/2-c). Bilgileri bu formla elektronik ortamda toplarız.</p>
+      <h4>Nerede ve ne kadar süre tutuyoruz?</h4>
+      <p>Talepler, veritabanı hizmeti aldığımız Supabase'in Avrupa'daki sunucularında tutulur ve yalnızca LineStation çalışanları görür. Talep kayıtları 90 günü geçince silinir. Kiralamaya dönüşen bilgiler sözleşme ve yasal yükümlülükler için gereken süre boyunca saklanır. Bilgilerinizi reklam için kullanmayız ve satmayız. WhatsApp'tan gönderdiğiniz mesajlar ayrıca WhatsApp'ın kendi koşullarına tabidir.</p>
+      <h4>Haklarınız</h4>
+      <p>KVKK madde 11 uyarınca verilerinizin işlenip işlenmediğini öğrenebilir, düzeltilmesini veya silinmesini isteyebilir, işlemeye itiraz edebilirsiniz. Yukarıdaki telefondan ya da e-postadan bize yazmanız yeterli.</p>
     </article>
     <div><button type="button" class="btn ghost" data-kapat>Siteye dön</button></div>
   </div>
@@ -999,6 +1109,54 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   });
   $("rez-form").addEventListener("submit", function (e) { e.preventDefault(); });
 
+  // ---- Yönetim veritabanı: yalnızca herkese açık üç işlev çağrılır (site_durum, site_musait, talep_gonder). ----
+  function sor(islev, govde) {
+    return fetch("https://failfczdbrktzxeacotf.supabase.co/rest/v1/rpc/" + islev, {
+      method: "POST", cache: "no-store", keepalive: true,
+      headers: { apikey: "sb_publishable_8YcWXNyuxgQM1W8uWGLqRA_ANStL57A", "Content-Type": "application/json" },
+      body: JSON.stringify(govde || {})
+    }).then(function (r) { return r.ok ? r.json() : Promise.reject(new Error(islev)); });
+  }
+  function secilenBas() { return tarih.value ? tarih.value + "T" + (saat.value || "12:00") : ""; }
+
+  // Seçilen tarihte boş konsol var mı? Yanıt gelmezse satır gizli kalır, form etkilenmez.
+  var musaitNo = 0, musaitZaman = null, enErken = "";
+  function musaitSor() {
+    clearTimeout(musaitZaman);
+    var no = ++musaitNo, kutu = $("musait-sonuc");
+    if (!tarih.value) { kutu.hidden = true; return; }
+    musaitZaman = setTimeout(function () {
+      sor("site_musait", { p_bas: secilenBas(), p_gun: parseInt(paket.value, 10) }).then(function (x) {
+        if (no !== musaitNo) return;
+        if (!x || typeof x.musait !== "boolean") { kutu.hidden = true; return; }
+        enErken = /^\d{4}-\d{2}-\d{2}$/.test(x.enErken || "") ? x.enErken : "";
+        kutu.className = "musait-sonuc" + (x.musait ? "" : " dolu");
+        $("musait-yazi").textContent = x.musait ? "Bu tarihlerde müsait."
+          : "Bu tarihlerde boş cihaz yok." + (enErken ? " En erken " + trTarih(enErken) + "." : " Yine de talep bırakabilirsiniz.");
+        $("musait-sec").hidden = x.musait || !enErken;
+        kutu.hidden = false;
+      }).catch(function () { if (no === musaitNo) kutu.hidden = true; });
+    }, 350);
+  }
+  [tarih, saat, paket].forEach(function (el) { el.addEventListener("change", musaitSor); });
+  $("musait-sec").addEventListener("click", function () { if (enErken) { tarih.value = enErken; guncelle(); musaitSor(); tarih.focus(); } });
+
+  // WhatsApp düğmesi aynı anda talebi de kaydeder. Kayıt başarısız olsa bile WhatsApp açılır.
+  var sonTalep = "";
+  function talepYaz(m) { var t = $("talep-durum"); t.textContent = m; t.hidden = !m; }
+  wa.addEventListener("click", function () {
+    if (!durumAcik || ad.value.trim().length < 2 || tel.value.replace(/\D/g, "").length < 10) return;
+    var g = { ad: ad.value, tel: tel.value, gun: parseInt(paket.value, 10), bas: secilenBas(), ilce: ilce.value, adres: adres.value, oyunlar: oyun.value, not: not.value, web: $("r-web").value };
+    if (!tarih.value && saat.value) g.not = ("Bugün, saat " + saat.value + ". " + g.not).trim();
+    var im = JSON.stringify(g);
+    if (im === sonTalep) return;
+    sonTalep = im;
+    sor("talep_gonder", { p: g }).then(function (x) {
+      if (x && x.ok) talepYaz("Talebiniz bize ulaştı. WhatsApp'taki hazır mesajı da göndermeyi unutmayın.");
+      else { sonTalep = ""; talepYaz(x && x.sebep === "tel" ? "Telefon numaranızı kontrol edin." : "Talep kaydedilemedi, WhatsApp mesajını göndermeniz yeterli."); }
+    }).catch(function () { sonTalep = ""; talepYaz("Talep kaydedilemedi, WhatsApp mesajını göndermeniz yeterli."); });
+  });
+
   // Fiyat kartlarındaki "Bu paketi seç" düğmeleri formu doldurur ve forma götürür.
   document.querySelectorAll("[data-paket]").forEach(function (b) {
     b.addEventListener("click", function () {
@@ -1037,6 +1195,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") katmanKapat(); });
   $("soz-ac").addEventListener("click", function () { katmanAc($("soz-okuyucu")); });
   $("p-ac").addEventListener("click", function () { katmanAc($("panel")); });
+  ["kvkk-ac", "kvkk-ac2"].forEach(function (id) { $(id).addEventListener("click", function () { katmanAc($("kvkk-okuyucu")); }); });
 
   // ---- Müsaitlik durumu: site tarafı ----
   function rozetYaz(sebep, musait, tarih) {
@@ -1168,11 +1327,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   // Dosya yoksa ya da 48 saatten eskiyse yok sayılır: rozet gizlenir, rezervasyon açık kalır.
   // Önce yönetim veritabanındaki herkese açık "site_durum" işlevi (yalnızca sayılar ve genel mesaj döner), olmazsa /durum.json.
   function durumAl() {
-    return fetch("https://failfczdbrktzxeacotf.supabase.co/rest/v1/rpc/site_durum", {
-      method: "POST", cache: "no-store",
-      headers: { apikey: "sb_publishable_8YcWXNyuxgQM1W8uWGLqRA_ANStL57A", "Content-Type": "application/json" }, body: "{}"
-    })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("durum")); })
+    return sor("site_durum")
       .catch(function () {
         return fetch("/durum.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; });
       });
