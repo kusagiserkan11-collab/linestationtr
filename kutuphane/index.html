@@ -1166,9 +1166,19 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 
   // Canlı sitede (claude.ai dışında) müsaitlik, işletme panelinden indirilip yüklenen /durum.json dosyasından okunur.
   // Dosya yoksa ya da 48 saatten eskiyse yok sayılır: rozet gizlenir, rezervasyon açık kalır.
+  // Önce yönetim veritabanındaki herkese açık "site_durum" işlevi (yalnızca sayılar ve genel mesaj döner), olmazsa /durum.json.
+  function durumAl() {
+    return fetch("https://failfczdbrktzxeacotf.supabase.co/rest/v1/rpc/site_durum", {
+      method: "POST", cache: "no-store",
+      headers: { apikey: "sb_publishable_8YcWXNyuxgQM1W8uWGLqRA_ANStL57A", "Content-Type": "application/json" }, body: "{}"
+    })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error("durum")); })
+      .catch(function () {
+        return fetch("/durum.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; });
+      });
+  }
   function durumDosyasi() {
-    fetch("/durum.json?t=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
+    durumAl()
       .then(function (x) {
         var yas = x && typeof x.guncelleme === "string" ? Date.now() - new Date(x.guncelleme).getTime() : NaN;
         if (!x || !isFinite(yas) || yas > 48 * 36e5 || yas < -36e5) { siteDurumu(true, "", "", "", null); return; }
@@ -1191,7 +1201,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     if (!db) {
       panelBag("Panel bu sürümde çalışmıyor. Müsaitlik yönetimi için siteyi claude.ai'da, hesabınızla giriş yapmış olarak açın.");
       durumDosyasi();
-      setInterval(durumDosyasi, 180000);
+      setInterval(durumDosyasi, 60000);
       document.addEventListener("visibilitychange", function () { if (!document.hidden) durumDosyasi(); });
       return;
     }
