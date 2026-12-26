@@ -298,6 +298,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .sozlesme .ilk { color: var(--muted); font-size: 15px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .sozlesme h4 { font-family: var(--display); font-size: 20px; font-weight: 600; margin: 26px 0 6px; line-height: 1.25; }
 .sozlesme p { margin: 8px 0 0; color: var(--ink2); }
+.soz-s1 { font-size: .86em; color: var(--muted); border: 1px solid var(--line); border-radius: 5px; padding: 0 6px; white-space: nowrap; }
 .sozlesme .imza { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
 .sozlesme .imza div { flex: 1 1 200px; border-top: 2px solid var(--ink); padding-top: 8px; font-weight: 700; }
 
@@ -784,7 +785,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         <p>Kiralama, yazılı bir taşınır mal kira sözleşmesiyle yapılır. Öne çıkan maddeler:</p>
         <ul class="kp">
           <li><span>Cihazı teslim alırken inceleyin. Eksik veya ayıp varsa teslimden sonraki 1 iş günü içinde yazılı bildirin. <small>Madde 5.3</small></span></li>
-          <li><span>Cihaz üzerinde değişiklik veya güncelleme yapılamaz, cihaz başkasına kullandırılamaz. <small>Madde 6.4 ve 12</small></span></li>
+          <li><span>Cihaz üzerinde değişiklik yapılamaz, cihaz başkasına kullandırılamaz. Konsolun ve oyunların zorunlu resmi güncellemeleri yapılabilir. <small>Madde 6.4 ve 12</small></span></li>
           <li><span>Kira bedeli (günlük bedel x gün sayısı) sözleşme kurulurken ödenir. <small>Madde 7.2</small></span></li>
           <li><span>Teslimden iadeye kadar kaybolma, çalınma ve hasar riski kiracıdadır. Çalınma, kayıp veya onarılamaz hasarda 24 saat içinde yazılı bildirim gerekir. <small>Madde 10</small></span></li>
           <li><span>Cihaz süre sonunda, başladığı günkü durumunda iade edilir. Zamanında iade edilmezse günlük kira bedelinin 3 katı ceza bedeli işler. <small>Madde 13.1</small></span></li>
@@ -878,52 +879,46 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <button type="button" class="btn ghost small" data-kapat>Kapat</button>
     </div>
     <article class="sozlesme">
-      <p class="ilk">Bu, sözleşmenin örnek metnidir. Kişi bilgileri, tarihler, cihaz bilgileri ve tutarlar her kiralamada ayrıca doldurulur.</p>
+      <p class="ilk">Bu, sözleşmenin örnek metnidir. Kişi bilgileri, cihaz bilgileri, tarihler, tutarlar ve banka bilgileri her kiralamada sözleşmenin 1. sayfasına yazılır. “1. sayfada” yazan yerler bu bilgileri gösterir.</p>
 
       <h4>Madde 1 - TARAFLAR</h4>
-      <p><b>1.1</b> - İşbu Taşınır Kiralama Sözleşmesi (bundan böyle "Sözleşme" olarak anılacaktır) aşağıda belirtilen taraflar arasında imzalanmıştır:</p>
-      <p><b>KİRALAYAN/KİRAYA VEREN:</b><br>İsim - Soyisim: ________<br>T.C. Kimlik №: ________<br>Adres: ________</p>
-      <p><b>VE</b></p>
-      <p><b>KİRACI:</b><br>İsim - Soyisim: ________<br>T.C. Kimlik №: ________<br>Adres: ________</p>
+      <p><b>1.1</b> - İşbu Taşınır Kiralama Sözleşmesi (bundan böyle "Sözleşme" olarak anılacaktır) bilgileri 1. sayfada yazılı Kiralayan/Kiraya Veren ile Kiracı arasında imzalanmıştır.</p>
       <p><b>1.2</b> - Kiralayan ve Kiracı bundan sonra tek tek "Taraf", birlikte "Taraflar" olarak anılacaklardır.</p>
 
       <h4>Madde 2 - TANIMLAR</h4>
       <p><b>2.1</b> - Bu Sözleşme'de yer alan tanımlar aksi belirtilmediği müddetçe buradaki anlamları taşırlar.</p>
       <p><b>Kira Ödemelerinin Başlangıç Tarihi:</b> İşbu sözleşmede belirtilen kira başlangıç tarihini ifade eder.</p>
-      <p><b>Kira Süresi:</b> ________ ila ________ tarihleri arasındaki dönemi ifade eder.</p>
+      <p><b>Kira Süresi:</b> <span class="soz-s1">1. sayfada</span> ila <span class="soz-s1">1. sayfada</span> tarihleri arasındaki dönemi ifade eder.</p>
       <p><b>Taşınır Eşya(lar):</b> SONY Playstation 5 oyun konsolu ve SONY Playstation 5 oyun kolu (adet değişir) Kiraya Veren ile Kiracı arasında imzalanan bu sözleşmede kira konusu taşınır eşyayı veya eşyaları ifade eder.</p>
-      <p><b>Teslim Adresi:</b> ________</p>
-      <p><b>Teslim Tarihi:</b> Kiralayan tarafından Taşınır Eşya'nın Kiracıya teslim edileceği, işbu Sözleşme'nin başlangıç tarihi olan ________ tarihi ifade eder. <b>(ek olarak teslim tutanağı düzenlenecektir.)</b></p>
+      <p><b>Teslim Adresi:</b> <span class="soz-s1">1. sayfada</span></p>
+      <p><b>Teslim Tarihi:</b> Kiralayan tarafından Taşınır Eşya'nın Kiracıya teslim edileceği, işbu Sözleşme'nin başlangıç tarihi olan <span class="soz-s1">1. sayfada</span> tarihi ifade eder. <b>(ek olarak teslim tutanağı düzenlenecektir.)</b></p>
 
       <h4>Madde 3 - SÖZLEŞMENİN KONUSU</h4>
-      <p><b>3.1</b> - İşbu Sözleşme'nin konusu, Kiraya Veren'e ait Taşınır Eşya'nin işbu Sözleşme'deki hüküm ve şartlar altında kiralanması ve bu hususta Taraflar'ın hak ve yükümlülüklerinin düzenlenmesidir. Bu Sözleşme ile kiralama yapılmasının amacı şudur:</p>
+      <p><b>3.1</b> - İşbu Sözleşme'nin konusu, Kiraya Veren'e ait Taşınır Eşya'nın işbu Sözleşme'deki hüküm ve şartlar altında kiralanması ve bu hususta Taraflar'ın hak ve yükümlülüklerinin düzenlenmesidir. Bu Sözleşme ile kiralama yapılmasının amacı şudur:</p>
       <p><b>Sony PS5 oyun konsolu ve oyun kollarının elden teslim edilmek suretiyle kiralayan tarafından, sadece kullanım amacı taşıyacak şekilde kiracıya kiralanmasından ibarettir.</b></p>
-      <p><b>3.2</b> - Taşınır Eşya'ya ilişkin bilgiler aşağıdaki şekildedir:</p>
-      <p>Taşınır Eşya Türü: Oyun Konsolu (PS5)<br>Marka: ________<br>Seri No: ________<br>Renk: ________</p>
-      <p>Taşınır Eşya Türü: Oyun Kolu 1<br>Marka: ________<br>Seri №: ________<br>Renk: ________</p>
-      <p>Taşınır Eşya Türü: Oyun Kolu 2<br>Marka: ________<br>Seri №: ________<br>Renk: ________</p>
+      <p><b>3.2</b> - Taşınır Eşya'ya ilişkin bilgiler (tür, marka, seri № ve renk) 1. sayfada yazılıdır.</p>
 
       <h4>Madde 4 - SÖZLEŞMENİN SÜRESİ</h4>
-      <p><b>4.1</b> - İşbu Sözleşme'nin süresi ________ tarihinden itibaren ________ tarihine kadar geçerlidir.</p>
-      <p><b>4.2</b> - Kiracı, Sözleşme süresinin sonundan <b>en geç 15 (on beş) gün</b> öncesinde Kiraya Veren'e yazılı bildirimde bulunarak Sözleşme süresinin uzatılmasını talep edebilir. Bu halde Taraflar bir araya gelerek Kira Bedeli'ni piyasa koşullarını dikkate alarak düzenleyeceklerdir. Taraflarca Kira Bedeli'nde anlaşma sağlanamaması halinde Sözleşme süresi sonunda sona ermiş sayılır. Taraflarca Kira Bedeli'nde anlaşma sağlanması halinde Sözleşme anlaşma sağlanan süre için uzatılmış kabul edilecektir. Söz konusu uzatma dönemi sonunda işbu hükümde yer alan prosedür tekrar izlenmek suretiyle Sözleşme Taraflarca istenilen sürelerde uzatılabilir.</p>
+      <p><b>4.1</b> - İşbu Sözleşme'nin süresi <span class="soz-s1">1. sayfada</span> tarihinden itibaren <span class="soz-s1">1. sayfada</span> tarihine kadar geçerlidir.</p>
+      <p><b>4.2</b> - Kiracı, Sözleşme süresinin sonundan <b>en geç 15 (on beş) gün</b>, Sözleşme süresi 30 (otuz) günden kısa ise <b>en geç 1 (bir) gün</b> öncesinde Kiraya Veren'e yazılı bildirimde bulunarak Sözleşme süresinin uzatılmasını talep edebilir. Bu halde Taraflar bir araya gelerek Kira Bedeli'ni piyasa koşullarını dikkate alarak düzenleyeceklerdir. Taraflarca Kira Bedeli'nde anlaşma sağlanamaması halinde Sözleşme süresi sonunda sona ermiş sayılır. Taraflarca Kira Bedeli'nde anlaşma sağlanması halinde Sözleşme anlaşma sağlanan süre için uzatılmış kabul edilecektir. Söz konusu uzatma dönemi sonunda işbu hükümde yer alan prosedür tekrar izlenmek suretiyle Sözleşme Taraflarca istenilen sürelerde uzatılabilir.</p>
 
       <h4>Madde 5 - TESLİM</h4>
-      <p><b>5.1</b> - İş bu Sözleşme'ye konu olan Taşınır Eşya, Sözleşme'nin imzalanmasını müteakip ilgili kanun ve Yönetmeliklerin zorunlu kabul ettiği bütün özelliklere sahip olacak şekilde teslim edilmiş ve Kiracı'nın kullanımına sunulmuştur.</p>
+      <p><b>5.1</b> - İşbu Sözleşme'ye konu olan Taşınır Eşya, Sözleşme'nin imzalanmasını müteakip ilgili kanun ve Yönetmeliklerin zorunlu kabul ettiği bütün özelliklere sahip olacak şekilde teslim edilmiş ve Kiracı'nın kullanımına sunulmuştur.</p>
       <p><b>5.2</b> - Kiracı, kira konusu Taşınır Eşya'yı teslim alırken gerekli incelemeyi yapmış, kullanımına hazır ve temiz bir şekilde teslim almıştır.</p>
-      <p><b>5.3</b> - Kiracı bu konuda sonradan fark edilen kusur, hata, ayıp ve eksikleri varsa bunları teslim aldıktan sonraki 1 (bir) iş günü içerisinde Kiraya Veren'e yazılı olarak bildirecektir. Bu süre içinde de herhangi bir itiraz yapılmadığı takdirde Taşınır Eşya'yı belirtilen şekilde yeterli tüm donanımlara sahip olarak almış olduğu kabul edilecektir. Bu konuda ileride oluşabilecek her türlü eksiklik ve bu donanımlarda bozukluğundan dolayı Kiracı, Kiraya Veren'e karşı doğrudan sorumlu olacaktır ve söz konusu Taşınır Eşya'da oluşan zararı karşılayacaktır.</p>
+      <p><b>5.3</b> - Kiracı bu konuda sonradan fark edilen kusur, hata, ayıp ve eksikleri varsa bunları teslim aldıktan sonraki 1 (bir) iş günü içerisinde Kiraya Veren'e yazılı olarak bildirecektir. Bu süre içinde de herhangi bir itiraz yapılmadığı takdirde Taşınır Eşya'yı belirtilen şekilde yeterli tüm donanımlara sahip olarak almış olduğu kabul edilecektir. Bu konuda ileride oluşabilecek her türlü eksiklik ve bu donanımların bozukluğundan dolayı Kiracı, Kiraya Veren'e karşı doğrudan sorumlu olacaktır ve söz konusu Taşınır Eşya'da oluşan zararı karşılayacaktır.</p>
 
       <h4>Madde 6 - TARAFLAR'IN HAK VE YÜKÜMLÜLÜKLERİ</h4>
       <p><b>6.1</b> - Kiracı, kiralanan Taşınır Eşya'nın aşağıda açıklanan ilkelere uygun kullanılacağını kabul ve taahhüt etmiştir.</p>
-      <p><b>6.2</b> - Kiracı, Taşınır Eşya ilgili eşyanın makul ve ölçülü kullanımına uygun şekilde kullanılacaktır.</p>
+      <p><b>6.2</b> - Kiracı, Taşınır Eşya'yı ilgili eşyanın makul ve ölçülü kullanımına uygun şekilde kullanacaktır.</p>
       <p><b>6.3</b> - Normal yıpranma ve normal kullanımdan kaynaklı kirlenmeler hariç olmak üzere, Kiracı, Taşınır Eşya'ya zarar vermemeyi kabul ve taahhüt eder.</p>
-      <p><b>6.4</b> - Kiracı, Taşınır Eşya üzerinde herhangi bir değişiklik gerçekleştirmemeyi, tadilat yapmamayı, eklenti veya yenilik gerçekleştirmemeyi, update ve upgrade dahil bir güncelleştirmeye konu etmemeyi, şeklini bozmamayı kabul ve taahhüt eder. Aksi takdirde Kiraya Veren talebi üzerine, her türlü masraf ve gider Kiracı üzerinde olmak kaydıyla derhal eski hale getirilmek mecburiyetindedir. İşbu hüküm Sözleşme'nin esasına dair olup, aksi halde Kiraya Veren işbu Sözleşme'yi derhal feshetmeye yetkilidir.</p>
+      <p><b>6.4</b> - Kiracı, Taşınır Eşya üzerinde herhangi bir değişiklik gerçekleştirmemeyi, tadilat yapmamayı, eklenti veya yenilik gerçekleştirmemeyi, update ve upgrade dahil bir güncelleştirmeye konu etmemeyi, şeklini bozmamayı kabul ve taahhüt eder. Aksi takdirde Kiraya Veren talebi üzerine, her türlü masraf ve gider Kiracı üzerinde olmak kaydıyla derhal eski hale getirilmek mecburiyetindedir. Konsolun ve oyunların çalışması için zorunlu olan resmi sistem ve oyun güncellemeleri bu yasağın dışındadır. İşbu hüküm Sözleşme'nin esasına dair olup, aksi halde Kiraya Veren işbu Sözleşme'yi derhal feshetmeye yetkilidir.</p>
       <p><b>6.5</b> - Taşınır Eşya'nın bakım gerektirmesi halinde, söz konusu bakım masrafları Kiracı'ya aittir.</p>
       <p><b>6.6</b> - Taşınır Eşya'nın kendi özelliklerine uygun kullanım sağlamaları haricinde, başka hiçbir hususta Kiralayan'ın hiçbir garantisi ve yükümlülüğü yoktur.</p>
-      <p><b>6.7</b> - Kiracı Taşınır Eşya'nın kullanımı sonucunda oluşacak her türlü zarardan Kiracı münferiden sorumludur.</p>
+      <p><b>6.7</b> - Kiracı Taşınır Eşya'nın kullanımı sonucunda oluşacak her türlü zarardan münferiden sorumludur.</p>
 
       <h4>Madde 7 - KİRA BEDELİ</h4>
-      <p><b>7.1</b> - Sözleşme'ye göre, Taşınır Eşya'nın kiralanması karşılığında Kiracı tarafından Kiraya Veren'e ödenecek kira bedeli günlük TL(________) + KDV'dir.</p>
-      <p><b>7.2</b> - Kiracı kira bedelini (günlük bedel x kiralanacak gün) şeklinde sözleşme kurulduğu sırada ödemelidir. Elden ödemeler de makbuz kesilmelidir. Banka havale yoluyla ödemeler için aşağıdaki bilgiler doldurulmalıdır.<br>Banka: ________<br>Hesap Numarası: ________<br>IBAN: ________</p>
+      <p><b>7.1</b> - Sözleşme'ye göre, Taşınır Eşya'nın kiralanması karşılığında Kiracı tarafından Kiraya Veren'e ödenecek kira bedeli günlük TL(<span class="soz-s1">1. sayfada</span>) + KDV'dir. KDV dahil toplam tutar 1. sayfada yazılıdır.</p>
+      <p><b>7.2</b> - Kiracı kira bedelini (günlük bedel x kiralanacak gün) şeklinde sözleşme kurulduğu sırada ödemelidir. Elden ödemelerde makbuz kesilmelidir. Banka havale yoluyla ödemeler için banka bilgileri 1. sayfada yazılıdır.</p>
       <p><b>7.3</b> - Kira sözleşmesinin bir yıllık dönemi bitirmesi halinde, kira bedelinde, Türkiye İstatistik Kurumu tarafından açıklanan 12 aylık tüketici fiyat endeksi (TÜFE) ortalaması oranında artış yapılacaktır.</p>
       <p><b>7.4</b> - Kiracı, Sözleşme feshedilse ve/veya Kiracı tarafından sözleşmeden cayılsa dahi, işbu sözleşmede belirtilen ve varsa peşin olarak yaptığı ödemeleri (faizleri de dahil olmak üzere) herhangi bir iade ve/veya başkaca hak ve talepte bulunmayacağını kabul, beyan ve taahhüt etmiştir.</p>
       <p><b>7.5</b> - İhtilafın varlığı halinde Kiracı, tüm kira ödemelerini makbuz ile kanıtlamak durumundadır. Ödemelerle ilgili havale ve diğer olan ve olabilecek tüm masraflar Kiracı'ya aittir.</p>
@@ -935,7 +930,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p><b>8.3</b> - Kiracı'ya bu konuda herhangi bir fatura, ihtar veya ihbar keşide etmeye gerek yoktur. Temerrüt sebebiyle faiz tahakkuk ettirilmesi, Kiraya Veren'in başvurabileceği diğer hukuki takip yollarına başvurma hakkına engel olmaz.</p>
 
       <h4>Madde 9 - CEZAİ ŞART</h4>
-      <p><b>9.1</b> - Kiracı' nın, Sözleşme'ye aykırı davranması veya Sözleşme hükümlerinden birini ihlal etmesi halinde "Cezai Şart" tutarı olan (oransal olarak hesaplanan) günlük Kira Bedeli'ne denk gelen tutarın 2 (iki) katı muaccel hale gelir.</p>
+      <p><b>9.1</b> - Kiracı'nın, Sözleşme'ye aykırı davranması veya Sözleşme hükümlerinden birini ihlal etmesi halinde "Cezai Şart" tutarı olan (oransal olarak hesaplanan) günlük Kira Bedeli'ne denk gelen tutarın 2 (iki) katı muaccel hale gelir.</p>
       <p><b>9.2</b> - Kiracı muaccel hale gelen tüm bu Cezai Şart bedellerini nakden ve defaten ödemek zorundadır. Kiracı, hiçbir koşulda Cezai Şartın fahişliği ile tenkisini talep etmeyeceğini kabul ve taahhüt eder.</p>
       <p><b>9.3</b> - Kiraya Veren tarafından Sözleşme'nin feshi dahil herhangi bir yasal veya Sözleşmesel hakkın kullanılması, cezai şarttan vazgeçildiği veya feragat edildiği anlamına gelmez. Kiracı söz konusu cezai şartı her hal ve şartta ödemekle yükümlüdür.</p>
       <p><b>9.4</b> - Cezai şartın muaccel olması ile birlikte ödenmediği her gün yasal gecikme faizi oranında gecikme faizi işletilecektir.</p>
@@ -947,11 +942,11 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 
       <h4>Madde 11 - KİRAYA VEREN'İN DİĞER HAK VE YÜKÜMLÜLÜKLERİ</h4>
       <p><b>11.1</b> - Kiraya Veren, Kiracı'nın Sözleşme'den doğan yükümlülükler dışında başta kanunda ve teamüllerden doğan yükümlülükler olmak üzere bütün yükümlülüklerine de uymasını istemek hakkına sahiptir.</p>
-      <p><b>11.2</b> - Kiraya Veren, Kiracı' dan elde edeceği kira gelirini Kiracı'nın rızasını aramaksızın serbestçe üçüncü kişi veya kişilere devir ve temlik edebilir. İlgili kira gelirini her türlü güvence yerine kaim olmak üzere teminat verebilir ve gösterebilir.</p>
+      <p><b>11.2</b> - Kiraya Veren, Kiracı'dan elde edeceği kira gelirini Kiracı'nın rızasını aramaksızın serbestçe üçüncü kişi veya kişilere devir ve temlik edebilir. İlgili kira gelirini her türlü güvence yerine kaim olmak üzere teminat verebilir ve gösterebilir.</p>
       <p><b>11.3</b> - Kiraya Veren'in Sözleşme'den ve kanundan doğan tüm yasal haklarını takip ve talep etme hakkı saklıdır.</p>
 
       <h4>Madde 12 - ALT KİRALAMA VE DEVİR</h4>
-      <p><b>12.1</b> - Kiracı'nın başka kişileri, başka işletmeleri veya şirketleri söz konusu Taşınır Eşya'dan yararlandıramaz.</p>
+      <p><b>12.1</b> - Kiracı, başka kişileri, başka işletmeleri veya şirketleri söz konusu Taşınır Eşya'dan yararlandıramaz.</p>
       <p><b>12.2</b> - Kiracı, kısmi veya tam olarak, veya doğrudan veya dolaylı olarak hiçbir alt kiralama, alt kullandırma veya devir gerçekleştiremez.</p>
 
       <h4>Madde 13 - SÖZLEŞME SONU YÜKÜMLÜLÜKLER</h4>
@@ -959,24 +954,24 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p><b>13.2</b> - Kiraya Veren, geri verme sırasında Taşınır Eşya'nın durumunu gözden geçirecek ve Kiracı'nın sorumlu olduğu eksiklikleri ve ayıpları yazılı olarak bildirecektir. Teslim alma sırasında olağan incelemeyle belirlenemeyecek olan eksikliklerin ve ayıpların varlığı halinde, Sözleşme sona erse bile Kiracı'nın sorumluluğu devam eder. Kiraya Veren'in kanundan doğan hakları saklıdır.</p>
 
       <h4>Madde 14 - SÖZLEŞMENİN FESHİ</h4>
-      <p><b>14.1</b> - Taraflardan her biri, iş bu Sözleşme'nin ihlal edilmesi halinde, diğer Taraf'a ihlalin giderilmesine yönelik bildirim gönderebilir. Sözleşme'yi ihlal eden Taraf, bildirimi almasından itibaren 15 (on beş) gün içinde ihlal durumunu düzeltmez ise; ilgili Taraf, Sözleşmenin feshini talep etme hakkına sahiptir.</p>
-      <p><b>14.2</b> - Aşağıda sayılan haller, sözleşmeye aykırılık oluşturur ve Kiraya Veren' e tek taraflı olarak, tazminatsız, haklı sebeple ve derhal Sözleşme'yi sona erdirme yetkisi verir:</p>
+      <p><b>14.1</b> - Taraflardan her biri, işbu Sözleşme'nin ihlal edilmesi halinde, diğer Taraf'a ihlalin giderilmesine yönelik bildirim gönderebilir. Sözleşme'yi ihlal eden Taraf, bildirimi almasından itibaren 15 (on beş) gün içinde ihlal durumunu düzeltmez ise; ilgili Taraf, Sözleşmenin feshini talep etme hakkına sahiptir.</p>
+      <p><b>14.2</b> - Aşağıda sayılan haller, sözleşmeye aykırılık oluşturur ve Kiraya Veren'e tek taraflı olarak, tazminatsız, haklı sebeple ve derhal Sözleşme'yi sona erdirme yetkisi verir:</p>
       <p><b>14.2.1</b> - Kira Bedeli'nin ve Sözleşme kapsamında diğer meblağların zamanında ödenmemesi,</p>
-      <p><b>14.2.2</b> - Kiracı' nın, Sözleşme kapsamında ödenmesi gereken damga vergisi ile diğer resim, harç ve sair mükellefiyetlerini zamanında yerine getirmemesi,</p>
+      <p><b>14.2.2</b> - Kiracı'nın, Sözleşme kapsamında ödenmesi gereken damga vergisi ile diğer resim, harç ve sair mükellefiyetlerini zamanında yerine getirmemesi,</p>
       <p><b>14.2.3</b> - Kiracı'ya ilişkin aciz vesikası alınması, Kiracı'nın aciz duruma düşmesi veya aleyhine iflas talebinde bulunulması veya iflasının ertelenmesinin talep edilmesi halleri ile iflası ve tasfiyesi hali ve sair nedenlerle ticari faaliyetini sürdüremeyecek olması,</p>
-      <p><b>14.2.4</b> - Kiracı' nın Taşınır Eşya'yı teslim almaması veya geç teslim alması,</p>
+      <p><b>14.2.4</b> - Kiracı'nın Taşınır Eşya'yı teslim almaması veya geç teslim alması,</p>
       <p><b>14.2.5</b> - Kiracı'nın işbu sözleşmenin devri, alt kiralama, alt kullandırma gibi sözleşmesel yükümlülüklerine aykırı davranması.</p>
       <p><b>14.3</b> - Kiraya Veren yukarıdaki hallerde fesih yerine ifayı veya ifanın yerine geçmek üzere tazminat ve/veya cezai şart ödenmesini talep edebilir. Kiraya Veren'in yukarıdaki hallere dayanarak Sözleşme'yi feshetmesi halinde dahi, işbu Sözleşme'de belirtilen zararlarını tazmin ve cezai şartları talep hakları saklıdır.</p>
-      <p><b>14.4</b> - Kiracı'nın Sözleşme'ye aykırı davranması halinde Kiralayan' ın, işbu Sözleşme ve kanundan doğan hak ve yetkilerini kullanmaması, işbu Sözleşme' nin zımni olarak değiştirildiği ve/veya sözleşmede ve yasalarda mevcut haklarından feragat ettiği anlamına gelmez ve Kiralayan bu sözleşmede öngörülen borçların ifasını, sözleşmeye aykırılığın giderilmesini veya sözleşmenin feshini her zaman talep edebilir.</p>
+      <p><b>14.4</b> - Kiracı'nın Sözleşme'ye aykırı davranması halinde Kiralayan'ın, işbu Sözleşme ve kanundan doğan hak ve yetkilerini kullanmaması, işbu Sözleşme'nin zımni olarak değiştirildiği ve/veya sözleşmede ve yasalarda mevcut haklarından feragat ettiği anlamına gelmez ve Kiralayan bu sözleşmede öngörülen borçların ifasını, sözleşmeye aykırılığın giderilmesini veya sözleşmenin feshini her zaman talep edebilir.</p>
       <p><b>14.5</b> - Herhangi bir sebeple işbu Sözleşme'nin feshi halinde Kiracı:</p>
       <p><b>14.5.1</b> - Fesih tarihinden sonra 3 (üç) gün içinde söz konusu Taşınır Eşya'yı iade edeceğini,</p>
-      <p><b>14.5.2</b> - Taşınır Eşya'yı kendisine teslim edildiği şekildeki durumuna uygun, temiz (bu kapsamda gerekmesi halinde kuru temizleme veya diğer temizlik giderlerine katlanmak suretiyle) ve Kiraya Veren' in kullanımına elverişli halde ve bu Sözleşme'de belirtildiği şekilde iade edeceğini</p>
+      <p><b>14.5.2</b> - Taşınır Eşya'yı kendisine teslim edildiği şekildeki durumuna uygun, temiz (bu kapsamda gerekmesi halinde kuru temizleme veya diğer temizlik giderlerine katlanmak suretiyle) ve Kiraya Veren'in kullanımına elverişli halde ve bu Sözleşme'de belirtildiği şekilde iade edeceğini</p>
       <p>kabul ve taahhüt eder.</p>
 
       <h4>Madde 15 - YETKİLİ MAHKEME VE İCRA DAİRESİ</h4>
-      <p><b>15.1</b> - İşbu sözleşme, Türkiye Cumhuriyeti Kanunları' na tabi olarak akdedilmiş olup, Taraflar işbu Sözleşme'nin uygulanması esnasında vuku bulabilecek bütün ihtilafları uzlaşma ve sulh yolu ile halletmek için her türlü çabayı göstereceklerdir. İhtilafların Taraflar arasında sulh yolu ile çözümlenmemesi halinde Tarafların, işbu Sözleşme'nin ilgili hükümlerine aykırı hareket edildiğine dair iddialarını yargı mercileri nezdinde ileri sürebilme, tazminat talep etme ve dava açma hakkına sahip olup, yetkili mahkeme davalının yerleşim yeri veya işbu Sözleşme' nin ifa edileceği yer Mahkemeleri ve İcra Daireleri'dir.</p>
+      <p><b>15.1</b> - İşbu sözleşme, Türkiye Cumhuriyeti Kanunları'na tabi olarak akdedilmiş olup, Taraflar işbu Sözleşme'nin uygulanması esnasında vuku bulabilecek bütün ihtilafları uzlaşma ve sulh yolu ile halletmek için her türlü çabayı göstereceklerdir. İhtilafların Taraflar arasında sulh yolu ile çözümlenmemesi halinde Tarafların, işbu Sözleşme'nin ilgili hükümlerine aykırı hareket edildiğine dair iddialarını yargı mercileri nezdinde ileri sürebilme, tazminat talep etme ve dava açma hakkına sahip olup, yetkili mahkeme davalının yerleşim yeri veya işbu Sözleşme'nin ifa edileceği yer Mahkemeleri ve İcra Daireleri'dir.</p>
 
-      <h4>Madde 16 - YÜRÜRLÜLÜK</h4>
+      <h4>Madde 16 - YÜRÜRLÜK</h4>
       <p><b>16.1</b> - İşbu sözleşme taraflarca imzalandığı tarihte yürürlüğe girer ve daha erken feshedilmedikçe Sözleşmede belirtilen şekilde sona erer.</p>
       <p>İşbu sözleşme, taraflarca tüm hususlarda mutabık kalınarak 2 (iki) nüsha olmak üzere ________ tarihinde birlikte imza altına alınmıştır.</p>
       <div class="imza"><div>KİRALAYAN</div><div>KİRACI</div></div>
