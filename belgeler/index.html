@@ -210,6 +210,20 @@ section { padding: 64px 0; }
 .contact .num { font-variant-numeric: tabular-nums; }
 .contact .hours { margin-top: 6px; text-align: center; font-size: 14.5px; color: var(--muted-dark); }
 
+/* ilçe sayfaları */
+.area-chips a { color: inherit; text-decoration: none; }
+.area-chips li:has(a) { background: var(--green); color: var(--ink); }
+.area-chips li:has(a):hover { filter: brightness(1.06); }
+.ilce-ust { padding-bottom: 40px; }
+.kirinti { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+.ilce-ust .sec-head { margin-bottom: 0; max-width: 46em; }
+.ilce-ust .cta { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
+.ilce-iki { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ilce-iki > div { background: var(--card); border-radius: 18px; padding: 26px; }
+.ilce-iki h2 { font-size: 24px; } .ilce-iki p { margin-top: 10px; color: var(--muted); }
+.ilce-alt { margin-top: 28px; color: var(--muted-dark); } .ilce-alt a { color: var(--bg); }
+@media (max-width: 760px) { .ilce-iki { grid-template-columns: 1fr; } }
+
 /* footer */
 footer { padding: 36px 0 48px; border-top: 1px solid var(--line); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 32px; font-size: 14.5px; color: var(--muted); }
@@ -789,13 +803,13 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p>Mağazamız yok, her teslimat adresinize yapılır. 39 ilçenin tamamında hizmet veriyoruz.</p>
     </div>
     <ul class="area-chips" aria-label="Teslimat yapılan ilçeler">
-      <li>Adalar</li><li>Arnavutköy</li><li>Ataşehir</li><li>Avcılar</li><li>Bağcılar</li><li>Bahçelievler</li>
-      <li>Bakırköy</li><li>Başakşehir</li><li>Bayrampaşa</li><li>Beşiktaş</li><li>Beykoz</li><li>Beylikdüzü</li>
+      <li>Adalar</li><li>Arnavutköy</li><li><a href="/atasehir-ps5-kiralama/">Ataşehir</a></li><li>Avcılar</li><li>Bağcılar</li><li>Bahçelievler</li>
+      <li><a href="/bakirkoy-ps5-kiralama/">Bakırköy</a></li><li>Başakşehir</li><li>Bayrampaşa</li><li><a href="/besiktas-ps5-kiralama/">Beşiktaş</a></li><li>Beykoz</li><li><a href="/beylikduzu-ps5-kiralama/">Beylikdüzü</a></li>
       <li>Beyoğlu</li><li>Büyükçekmece</li><li>Çatalca</li><li>Çekmeköy</li><li>Esenler</li><li>Esenyurt</li>
-      <li>Eyüpsultan</li><li>Fatih</li><li>Gaziosmanpaşa</li><li>Güngören</li><li>Kadıköy</li><li>Kağıthane</li>
+      <li>Eyüpsultan</li><li>Fatih</li><li>Gaziosmanpaşa</li><li>Güngören</li><li><a href="/kadikoy-ps5-kiralama/">Kadıköy</a></li><li>Kağıthane</li>
       <li>Kartal</li><li>Küçükçekmece</li><li>Maltepe</li><li>Pendik</li><li>Sancaktepe</li><li>Sarıyer</li>
-      <li>Silivri</li><li>Sultanbeyli</li><li>Sultangazi</li><li>Şile</li><li>Şişli</li><li>Tuzla</li>
-      <li>Ümraniye</li><li>Üsküdar</li><li>Zeytinburnu</li>
+      <li>Silivri</li><li>Sultanbeyli</li><li>Sultangazi</li><li>Şile</li><li><a href="/sisli-ps5-kiralama/">Şişli</a></li><li>Tuzla</li>
+      <li><a href="/umraniye-ps5-kiralama/">Ümraniye</a></li><li><a href="/uskudar-ps5-kiralama/">Üsküdar</a></li><li>Zeytinburnu</li>
     </ul>
     <p class="area-note"><span><b>2 saatte</b> kapınızda</span><span><b>Ücretsiz</b> teslimat</span><span><b>7/24</b> sipariş</span></p>
   </div>
