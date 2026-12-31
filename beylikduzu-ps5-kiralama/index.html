@@ -17,7 +17,8 @@
 <meta property="og:site_name" content="Linestation">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://linestationtr.com/logo.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%232b2b2b'/%3E%3Cpath d='M32 14 L48 42 H16 Z' fill='none' stroke='%23a0ce8c' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="/ls.png">
+<link rel="apple-touch-icon" href="/ls.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -82,7 +83,7 @@ p { margin: 0; }
 .top { position: sticky; top: 0; z-index: 20; background: rgba(247,247,247,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand .dots { display: flex; gap: 6px; }
+.brand .ls { width: 42px; height: 42px; border-radius: 11px; }
 .brand .name { font-family: var(--display); font-size: 24px; font-weight: 600; letter-spacing: .01em; }
 .nav { display: flex; align-items: center; gap: 20px; }
 .nav a.link { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--muted); }
@@ -358,7 +359,6 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  .brand .dots { display: none; }
   .nav .btn.ig { display: none; }
   .form { grid-template-columns: 1fr; padding: 20px; border-radius: 22px; }
   .p-ust { grid-template-columns: 1fr; }
@@ -399,6 +399,18 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
 .rozet { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; padding: 7px 16px 7px 13px; border-radius: 999px; background: #e3f0dc; color: #274a18; font-weight: 700; font-size: 14.5px; }
 .rozet .dot { box-shadow: 0 0 0 4px rgba(95,165,68,.22); }
 .rozet.dolu { background: #f8ecd2; color: #5c4108; } .rozet.dolu .dot { background: #d18f1b; box-shadow: 0 0 0 4px rgba(209,143,27,.2); }
+.dolu-not { display: flex; align-items: flex-start; gap: 12px; margin: 0 0 24px; padding: 16px 20px; border-radius: 18px; background: #f8ecd2; color: #5c4108; line-height: 1.5; }
+.sure-yazi { margin: 8px 0 0; font-size: 14px; line-height: 1.45; }
+.sure-sec { max-width: 520px; margin: 22px 0 0; padding: 16px 18px 18px; border-radius: 18px; background: rgba(43,43,43,.06); }
+.sure-sec label { display: block; margin-bottom: 8px; font-weight: 700; }
+.sure-sec select { width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid rgba(43,43,43,.16); border-radius: 14px; background: #fff; color: inherit; font: inherit; }
+.sure-sec p { margin: 10px 0 0; font-size: 15px; line-height: 1.45; } .sure-sec a { display: inline-block; margin-top: 8px; padding: 6px 0; font-weight: 700; }
+.sure-sec a[hidden] { display: none; }
+.ls-av { display: block; width: 84px; height: 84px; margin-bottom: 16px; border-radius: 22px; }
+.sure-yazi[hidden] { display: none; }
+.dolu-not[hidden] { display: none; }
+.dolu-not p { margin: 0; color: inherit; } .dolu-not a { color: inherit; font-weight: 700; text-decoration: underline; }
+.dolu-not .dot { flex: none; margin-top: 8px; background: #d18f1b; box-shadow: 0 0 0 4px rgba(209,143,27,.2); }
 .rozet.kapali { background: #f8dfdd; color: #6d1f1a; } .rozet.kapali .dot { background: #c8453d; box-shadow: 0 0 0 4px rgba(200,69,61,.18); }
 .hero { padding: 64px 0 40px; }
 .hero h1 { letter-spacing: -.015em; line-height: 1.06; }
@@ -486,10 +498,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <a class="brand" href="/" aria-label="Linestation ana sayfa">
-      <span class="dots" aria-hidden="true">
-        <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5c5660"/><path d="M20 10.5 L29.2 26.5 H10.8 Z" fill="none" stroke="#a0ce8c" stroke-width="2.6" stroke-linejoin="round"/></svg>
-        <svg width="34" height="34" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#5c5660"/><circle cx="20" cy="20" r="9.2" fill="none" stroke="#ea807c" stroke-width="2.6"/></svg>
-      </span>
+      <img class="ls" src="/ls.png" width="42" height="42" alt="">
       <span class="name">LineStation</span>
     </a>
     <nav class="nav" aria-label="Sayfa bölümleri">
@@ -537,6 +546,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     <div class="sec-head"><h1 id="h-ilce">Beylikdüzü PlayStation 5 kiralama</h1><p>Merkeze uzak diye ek ücret yok. Gürpınar'dan Yakuplu'ya kadar Beylikdüzü'nün 10 mahallesine aynı fiyatla PS5 getiriyoruz.</p></div>
     <p class="basfiyat"><span><b>2.000₺</b> 1 gün</span><span><b>6.500₺</b> 7 gün</span><span><b>15.000₺</b> 30 gün</span></p>
     <div class="cta"><a class="btn primary" href="/rezervasyon/">Tarih seç, rezervasyon yap</a><a class="btn ghost" href="/fiyatlar/">Tüm paketler</a></div>
+    <div class="dolu-not" style="margin-top:20px" role="status" hidden><span class="dot" aria-hidden="true"></span><p><b>Şu an tüm cihazlarımız kirada.</b> <span data-dolu-tarih></span> İleri bir tarih için yer ayırtabilirsiniz.</p></div>
     <p class="altlink"><span>2 saatte kapınızda</span><span>Ücretsiz teslimat ve geri alma</span><span>Depozito yok</span></p>
   </div>
 </section>
@@ -580,6 +590,12 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p class="rozet" id="musait-rozet" role="status" hidden><span class="dot" aria-hidden="true"></span><span id="musait-metin"></span></p>
       <h1 id="h-hero">İstanbul'da PlayStation&nbsp;5 kiralama. 2&nbsp;saatte kapınızda.</h1>
       <p class="lead">PS5 konsol, 2 DualSense kol ve seçtiğiniz oyunlar kapınıza gelir. İstanbul'un her ilçesinde teslimat ücretsiz, depozito yok.</p>
+      <div class="sure-sec">
+        <label for="ana-ilce">İlçenizi seçin, teslimat sürenizi görün</label>
+        <select id="ana-ilce"></select>
+        <p id="ana-sure" role="status"></p>
+        <a id="ana-rez" href="/rezervasyon/" hidden>Bu ilçeyle rezervasyona geç</a>
+      </div>
       <p class="basfiyat"><span><b>2.000₺</b> 1 gün</span><span><b>6.500₺</b> 7 gün</span><span><b>15.000₺</b> 30 gün</span></p>
       <div class="cta">
         <a class="btn primary" href="/rezervasyon/">Rezervasyon yap</a>
@@ -637,7 +653,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
         </ul>
       </div>
       <aside class="founder" aria-label="Kurucu">
-        <div class="av" aria-hidden="true">SK</div>
+        <img class="ls-av" src="/ls.png" width="84" height="84" alt="">
         <div class="role">Kurucu</div>
         <h3>Serkan Kuşağı</h3>
         <p>Linestation'ın kurucusu. Rezervasyon ve sorularınız için 7/24 ulaşabileceğiniz hat aşağıda.</p>
@@ -657,6 +673,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <p>Tüm fiyatlar KDV dahil paket fiyatıdır: PS5 konsol, 2 kol, seçtiğiniz oyunlar ve İstanbul geneli teslimat dahildir. Süre uzadıkça günlük maliyet düşer.</p>
       
     </div>
+    <div class="dolu-not" role="status" hidden><span class="dot" aria-hidden="true"></span><p><b>Şu an tüm cihazlarımız kirada.</b> <span data-dolu-tarih></span> <a href="/rezervasyon/">İleri bir tarih için yer ayırtın</a></p></div>
     <ul class="prices">
       <li class="price"><span class="d">1 Gün</span><span class="p">2.000₺</span><span class="g">günlüğü 2.000₺</span><button class="btn ghost small" type="button" data-paket="1 Gün">Bu paketi seç</button></li>
       <li class="price"><span class="d">2 Gün</span><span class="p">2.800₺</span><span class="g">günlüğü 1.400₺</span><button class="btn ghost small" type="button" data-paket="2 Gün">Bu paketi seç</button></li>
@@ -691,6 +708,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <h2 id="h-rez">Rezervasyon</h2>
       <p>Formu doldurun, talebiniz WhatsApp'ta hazır bir mesaj olarak açılır. Göndermeden önce mesajı düzenleyebilirsiniz.</p>
     </div>
+    <div class="dolu-not" role="status" hidden><span class="dot" aria-hidden="true"></span><p><b>Şu an tüm cihazlarımız kirada.</b> <span data-dolu-tarih></span> İleri bir tarih seçip talebinizi şimdiden bırakabilirsiniz.</p></div>
     <div class="kapali-kutu" id="kapali-kutu" role="status" hidden>
       <div>
         <h3 id="kapali-baslik">Şu an tüm cihazlarımız kirada</h3>
@@ -723,7 +741,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
           </select>
         </div>
         <div class="field">
-          <label for="r-tarih">Teslimat tarihi <small>(boşsa en kısa sürede)</small></label>
+          <label for="r-tarih">Teslimat tarihi <small id="tarih-ipucu">(boşsa en kısa sürede)</small></label>
           <input type="date" id="r-tarih">
         </div>
         <div class="field">
@@ -747,6 +765,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
             <option>Sultangazi</option><option>Şile</option><option>Şişli</option><option>Tuzla</option>
             <option>Ümraniye</option><option>Üsküdar</option><option>Zeytinburnu</option>
           </select>
+          <p class="sure-yazi" id="sure-yazi" role="status" hidden></p>
         </div>
         <div class="field">
           <label for="r-adres">Mahalle ve sokak</label>
@@ -873,10 +892,14 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
       <details><summary>Rezervasyonu nasıl yaparım?</summary><p>Sayfadaki rezervasyon formunu doldurup talebi WhatsApp'tan gönderebilir ya da 0530 321 01 59 numarasını arayabilirsiniz.</p></details>
       <details><summary>Kiralamak için hangi belgeler gerekiyor?</summary><p>Cihazı teslim alacak kişinin kimlik kartının ön yüzü ve e-Devlet'ten alınmış ikametgâh belgesi (PDF) gerekiyor. Belgeleri rezervasyon (randevu) sırasında alıyoruz.</p></details>
       <details><summary>Sözleşmeyi önceden okuyabilir miyim?</summary><p>Evet. "Gerekli belgeler ve sözleşme" bölümünden sözleşme metnini okuyabilirsiniz.</p></details>
-      <details><summary>Teslimat ne kadar sürede yapılıyor?</summary><p>İstanbul genelinde 2 saatte kapınızda.</p></details>
+      <details><summary>Teslimat ne kadar sürede yapılıyor?</summary><p>Müsait cihaz olduğunda İstanbul genelinde 2 saatte kapınızda. Tüm cihazlar kiradaysa sitede ilk müsait günü yazıyoruz.</p></details>
       <details><summary>Teslimat ücretli mi?</summary><p>Hayır. İstanbul'un tüm ilçelerinde teslimat ücretsizdir.</p></details>
       <details><summary>Fiyatlara KDV dahil mi?</summary><p>Evet, sitede yazan tüm fiyatlar KDV dahildir.</p></details>
       <details><summary>Depozito alıyor musunuz?</summary><p>Hayır, depozito istemiyoruz.</p></details>
+      <details><summary>Ödemeyi nasıl yapıyorum?</summary><p>Nakit ya da havale / EFT ile ödeyebilirsiniz. Ödeme, teslimatta sözleşme imzalanırken alınır.</p></details>
+      <details><summary>Rezervasyonumu iptal edebilir miyim?</summary><p>Evet. Cihaz teslim edilmeden önce ücretsiz iptal edebilirsiniz, WhatsApp'tan yazmanız yeterli. Teslimattan sonra vazgeçerseniz ödediğiniz kira bedeli iade edilmez (sözleşme madde 7.4).</p></details>
+      <details><summary>Cihaz arızalanırsa ne olur?</summary><p>Hemen WhatsApp'tan yazın ya da arayın. Arıza sizden kaynaklanmıyorsa cihazı ücretsiz değiştiririz. Değiştiremezsek kullanamadığınız günlerin ücretini iade ederiz.</p></details>
+      <details><summary>Cihaz kaybolur, çalınır ya da ağır hasar görürse ne olur?</summary><p>Teslimden iadeye kadar cihazın sorumluluğu kiracıdadır. Kayıp, çalınma ya da onarılamaz hasarda cihazın o günkü sıfır satış bedeli ödenir ve durumu en geç 24 saat içinde yazılı bildirmeniz gerekir (sözleşme madde 10). Normal kullanımdan doğan izler için ücret istemiyoruz.</p></details>
       <details><summary>Pakette neler var?</summary><p>PS5 konsol, 2 DualSense kol ve seçtiğiniz oyunlar. Teslimat da pakete dahildir.</p></details>
       <details><summary>Hangi oyunları isteyebilirim?</summary><p>İstediğiniz oyunu rezervasyon sırasında söyleyin. Oyun kütüphanemiz sürekli güncelleniyor.</p></details>
       <details><summary>Cihazı geri nasıl teslim edeceğim?</summary><p>Kiralama süresi bitince cihazı yine biz kapınızdan teslim alırız.</p></details>
@@ -1124,7 +1147,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   var paket = $("r-paket"), ad = $("r-ad"), tel = $("r-tel"), tarih = $("r-tarih"), saat = $("r-saat");
   var ilce = $("r-ilce"), adres = $("r-adres"), oyun = $("r-oyun"), not = $("r-not");
   var fiyat = $("ozet-fiyat"), sure = $("ozet-sure"), wa = $("wa-rez");
-  var durumAcik = true, rezLink = "https://wa.me/" + NUM;
+  var doluMu = false, durumAcik = true, rezLink = "https://wa.me/" + NUM;
   var bekleLink = "https://wa.me/" + NUM + "?text=" + encodeURIComponent("Merhaba, şu an cihazların kirada olduğunu görüyorum. Müsait olunca haber verebilir misiniz?");
 
   // Bugünden önceki tarih seçilmesin.
@@ -1138,18 +1161,37 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
     return p.length === 3 ? p[2] + "." + p[1] + "." + p[0] : v;
   }
 
+  // İlçeye tahmini teslimat süresi (dakika): en yoğun saatteki yol + 10 dakika hazırlık.
+  var SURE = {"Pendik":20,"Kartal":25,"Tuzla":40,"Maltepe":40,"Sancaktepe":50,"Ataşehir":55,"Sultanbeyli":55,"Çekmeköy":65,"Kadıköy":70,"Ümraniye":70,"Üsküdar":70,"Beşiktaş":80,"Fatih":85,"Kağıthane":90,"Şişli":90,"Beykoz":90,"Beyoğlu":95,"Zeytinburnu":95,"Eyüpsultan":100,"Bakırköy":100,"Bayrampaşa":100,"Bahçelievler":105,"Güngören":105,"Sultangazi":105,"Esenler":105,"Bağcılar":110,"Başakşehir":115,"Gaziosmanpaşa":115,"Sarıyer":115,"Küçükçekmece":120,"Arnavutköy":125,"Avcılar":125,"Şile":130,"Esenyurt":130,"Beylikdüzü":135,"Büyükçekmece":140,"Çatalca":155,"Silivri":170};
+  function sureMetni(dk) {
+    var sa = Math.floor(dk / 60), k = dk % 60;
+    return "yaklaşık " + (sa ? sa + " saat" + (k ? " " + k + " dakika" : "") : k + " dakika");
+  }
+  function sureYaz() {
+    var y = $("sure-yazi"), i = ilce.value, dk = SURE[i];
+    var m = i === "Adalar" ? "Adalar: süre vapur saatine göre değişir, WhatsApp'tan netleştiririz."
+      : dk ? i + ": " + (doluMu ? "cihaz müsait olduğunda " : "sipariş onayından sonra ") + sureMetni(dk) + ". En yoğun trafiğe göre hesaplanmıştır." : "";
+    y.hidden = !i; y.textContent = m;
+    $("ana-ilce").value = i;
+    $("ana-sure").textContent = m || "Süre en yoğun trafiğe göre hesaplanır.";
+    $("ana-rez").hidden = !i;
+  }
+  $("ana-ilce").innerHTML = ilce.innerHTML;
+  $("ana-ilce").addEventListener("change", function () { ilce.value = this.value; guncelle(); });
+
   function guncelle() {
+    sureYaz();
     var s = paket.value.split("|");
     fiyat.textContent = s[1] + "₺";
     sure.textContent = parseInt(s[0], 10) + " günlük kiralama";
 
     var satir = ["Merhaba, rezervasyon yapmak istiyorum."];
     satir.push("Paket: " + s[0] + " (" + s[1] + "₺)");
-    var zaman = "Mümkün olan en kısa sürede (2 saat içinde)";
+    var zaman = doluMu ? "İlk müsait gün" : "Mümkün olan en kısa sürede" + (SURE[ilce.value] ? " (" + sureMetni(SURE[ilce.value]) + ")" : ilce.value === "Adalar" ? "" : " (2 saat içinde)");
     if (tarih.value) {
       zaman = trTarih(tarih.value) + (saat.value ? ", saat " + saat.value : "");
     } else if (saat.value) {
-      zaman = "Bugün, saat " + saat.value;
+      zaman = (doluMu ? "İlk müsait gün" : "Bugün") + ", saat " + saat.value;
     }
     satir.push("Teslimat: " + zaman);
     if (ilce.value) satir.push("İlçe: " + ilce.value);
@@ -1206,7 +1248,7 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   wa.addEventListener("click", function () {
     if (!durumAcik || ad.value.trim().length < 2 || tel.value.replace(/\D/g, "").length < 10) return;
     var g = { ad: ad.value, tel: tel.value, gun: parseInt(paket.value, 10), bas: secilenBas(), ilce: ilce.value, adres: adres.value, oyunlar: oyun.value, not: not.value, web: $("r-web").value };
-    if (!tarih.value && saat.value) g.not = ("Bugün, saat " + saat.value + ". " + g.not).trim();
+    if (!tarih.value && saat.value) g.not = ((doluMu ? "İlk müsait gün" : "Bugün") + ", saat " + saat.value + ". " + g.not).trim();
     var im = JSON.stringify(g);
     if (im === sonTalep) return;
     sonTalep = im;
@@ -1257,7 +1299,18 @@ footer a { text-decoration: underline; text-underline-offset: 3px; }
   ["kvkk-ac", "kvkk-ac2"].forEach(function (id) { $(id).addEventListener("click", function () { katmanAc($("kvkk-okuyucu")); }); });
 
   // ---- Müsaitlik durumu: site tarafı ----
+  // Cihaz kalmayınca fiyat, rezervasyon ve ilçe sayfalarında da uyarı çıkar, hazır mesajdaki "2 saat" sözü kalkar.
+  function doluYaz(dolu, tarih) {
+    doluMu = dolu;
+    document.querySelectorAll(".dolu-not").forEach(function (n) {
+      n.hidden = !dolu;
+      n.querySelector("[data-dolu-tarih]").textContent = tarih ? "İlk cihazın " + trTarih(tarih) + " tarihinde boşalmasını bekliyoruz." : "";
+    });
+    $("tarih-ipucu").textContent = dolu ? "(boşsa ilk müsait gün)" : "(boşsa en kısa sürede)";
+    guncelle();
+  }
   function rozetYaz(sebep, musait, tarih) {
+    doluYaz(sebep === "dolu", tarih);
     var r = $("musait-rozet");
     if (!r) return;
     if (musait === null || musait === undefined) { r.hidden = true; return; }
